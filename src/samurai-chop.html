@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samurai Chop — Vocal Slicer Plugin for macOS (VST3/AU)</title>
+  <meta name="description" content="Samurai Chop is a groove-matched vocal slicer for macOS: slice a vocal phrase into 16 transient-accurate pads and play them through a host-synced 16-step sequencer. VST3/AU instrument, coming soon — join the waitlist." />
+  <link rel="canonical" href="https://hybridoverlords.com/samurai-chop/" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hybrid Overlords" />
+  <meta property="og:title" content="Samurai Chop — Groove-Matched Vocal Slicer Plugin (Coming Soon)" />
+  <meta property="og:description" content="Load a vocal, slice it into 16 transient-accurate pads, and play it through a host-synced 16-step sequencer. macOS VST3/AU instrument — join the waitlist for the beta." />
+  <meta property="og:url" content="https://hybridoverlords.com/samurai-chop/" />
+  <meta property="og:image" content="https://hybridoverlords.com/images/og-samurai-chop.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Samurai Chop — Groove-Matched Vocal Slicer Plugin (Coming Soon)" />
+  <meta name="twitter:description" content="16 transient-accurate vocal pads + host-synced 16-step sequencer. macOS VST3/AU. Join the waitlist." />
+  <meta name="twitter:image" content="https://hybridoverlords.com/images/og-samurai-chop.jpg" />
+  <link rel="icon" type="image/png" href="{{ASSETS}}images/favicon.png" />
+  <link rel="apple-touch-icon" href="{{ASSETS}}images/favicon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Samurai Chop",
+        "url": "https://hybridoverlords.com/samurai-chop/",
+        "description": "Samurai Chop is a groove-matched vocal slicer instrument for macOS (VST3/AU/Standalone). It slices a vocal phrase into 16 transient-accurate pads and plays them through a host-synced 16-step sequencer with a 4-bus FX rack.",
+        "image": "https://hybridoverlords.com/images/samurai-chop-ui.jpg",
+        "operatingSystem": "macOS 12+",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "Virtual Instrument",
+        "publisher": { "@id": "https://hybridoverlords.com/#org" },
+        "offers": {
+          "@type": "Offer",
+          "availability": "https://schema.org/PreOrder",
+          "url": "https://hybridoverlords.com/samurai-chop/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Samurai Chop?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Samurai Chop is a groove-matched vocal slicer virtual instrument for macOS (VST3/AU/Standalone). You load a vocal phrase, it slices it into 16 transient-accurate pads, and you play them through a 16-step sequencer synced to your DAW's tempo — instant funk, house and UKG vocal chops." }
+          },
+          {
+            "@type": "Question",
+            "name": "When does Samurai Chop come out?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Samurai Chop is in active development (v0.22.0) with a private beta planned. Join the waitlist by emailing hello@hybridoverlords.com with the subject 'Samurai Chop waitlist' to get first access and intro pricing." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much will Samurai Chop cost?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Samurai Chop will follow the same free-core + Pro model as DAWReel: the pad bank, slicing, sequencer and master polish are free, and a one-time Pro unlock adds the rear FX rack, tape/duck, MUTATE and MIDI export. Final pricing will be announced with the beta." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which formats and DAWs are supported?",
+            "acceptedAnswer": { "@type": "Answer", "text": "VST3 and AU on macOS 12 or later, plus a Standalone app — Studio One, Logic Pro, Ableton Live, REAPER, Bitwig and Cubase. It also includes Studio One extensions: a Drum Editor map for the 16 pads and track-context integration." }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the scale lock do?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The scale lock keeps every pad in tune with the loaded sample's detected key. Choose KEY (AUTO detects the sample's key, or pick any root) and SCALE (Minor, Dorian, Major, Pentatonic, Free) — pitched pads stay musical no matter how far you shift them." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I export the pattern as MIDI?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes — the sequencer pattern can be dragged straight into your DAW as a .mid file, and Samurai Chop also sends MIDI out so the pattern can drive any other instrument. MIDI export and MIDI out are Pro features." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  TAILWIND_CSS_INLINE
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-cyan-400 selection:text-black">
+
+  <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <div class="fixed inset-0 cyber-grid pointer-events-none z-0"></div>
+
+  {{include:partials/nav.html}}
+
+  <main class="relative z-10 max-w-5xl w-full mx-auto px-6 py-10 md:py-14">
+
+    <!-- BREADCRUMB -->
+    <nav aria-label="Breadcrumb" class="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500 mb-8">
+      <a href="/" class="hover:text-cyan-300 transition">Home</a>
+      <span class="mx-2 text-slate-600">/</span>
+      <span class="text-slate-300">Samurai Chop</span>
+    </nav>
+
+    <!-- HERO -->
+    <header class="text-center mb-12">
+      <div class="flex items-center justify-center gap-3 mb-5">
+        <span class="badge-waitlist"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>Waitlist Open · In Development</span>
+        <span class="font-mono text-[11px] text-slate-500">macOS 12+ • VST3 / AU / Standalone</span>
+      </div>
+      <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white mb-3">
+        SAMURAI <span class="text-amber-300">CHOP</span>
+      </h1>
+      <p class="text-slate-300 font-mono text-sm md:text-base tracking-wide mb-4">
+        Groove-Matched Vocal Slicer
+      </p>
+      <p class="max-w-2xl mx-auto text-slate-400 text-sm md:text-base leading-relaxed mb-8">
+        Samurai Chop is a <strong>vocal slicer virtual instrument for macOS</strong> that chops a loaded vocal phrase into <strong>16 transient-accurate pads</strong> and plays them through a <strong>host-synced 16-step sequencer</strong>. Funk, house and UKG vocal grooves — without cutting audio by hand.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
+        <a href="mailto:hello@hybridoverlords.com?subject=Samurai%20Chop%20waitlist" class="btn-neon inline-flex items-center gap-2.5 px-6 py-3 rounded-lg text-xs font-mono uppercase tracking-widest">
+          Join the Waitlist <span>→</span>
+        </a>
+        <a href="https://www.youtube.com/@HybridOverlords" target="_blank" rel="noopener noreferrer" class="btn-ghost">Watch development clips</a>
+      </div>
+      <img
+        src="{{ASSETS}}images/samurai-chop-ui.jpg"
+        alt="Samurai Chop plugin interface — 16-pad vocal slicer with 16-step sequencer and FX rack"
+        width="1600" height="1006"
+        class="w-full rounded-2xl border border-white/10 shadow-2xl"
+      />
+      <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500 mt-3">Development build v0.22.0 — interface shown is a work in progress</p>
+    </header>
+
+    <!-- WHAT IS IT -->
+    <section class="studio-card rounded-2xl p-6 md:p-8 mb-6" aria-labelledby="what-heading">
+      <h2 id="what-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-4">What is Samurai Chop?</h2>
+      <div class="prose-page">
+        <p>
+          Samurai Chop is a <strong>groove-matched vocal slicer for macOS</strong> (VST3, AU and Standalone). Drop in a vocal phrase — wav, aiff, flac or mp3 — and the engine detects up to 16 transient slices with zero-crossing snapping, shown on a zoomable peak + RMS waveform you can fine-tune by dragging the slice markers. Each slice becomes a pad on a 16-pad MPC bank.
+        </p>
+        <p>
+          The pads feed a <strong>16-step sequencer synced to your host's tempo</strong>, so chops always land on the grid — swing, humanize, probability, ratchets and one-shot firing included. Colour the result through a rear 4-bus FX rack (formant/pitch, bitcrusher, ping-pong delay, plate reverb) with a per-pad send matrix, then polish with HPF/LPF, tape saturation and a duck pump that breathes with the beat.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-2">
+        <span class="chip">16 Transient Pads</span>
+        <span class="chip">16-Step Sequencer</span>
+        <span class="chip">Key &amp; Scale Lock</span>
+        <span class="chip chip-accent">4-Bus FX Rack</span>
+        <span class="chip chip-accent">Drag MIDI</span>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section aria-labelledby="features-heading" class="mb-6">
+      <h2 id="features-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-5">Feature map</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">Sample deck</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Drag &amp; drop a vocal (wav/aiff/flac/mp3), auto-detect 16 transient slices with zero-crossing snapping, inspect peak + RMS waveform, drag slice markers, zoom and pan.</p>
+        </article>
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">16-pad MPC bank</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Per-pad pitch, fine, gain, fades, decay, reverse, loop, normalise and choke groups A/B — plus a RAW mode that plays the original phrase untouched at unity gain.</p>
+        </article>
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">Host-synced 16-step sequencer</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Four lanes — slice, velocity, gate and probability — with per-step reverse, ratchets 1–4×, swing, humanize, draggable loop length and one-shot. Groove presets: House, Tech, UKG, Disco, Init.</p>
+        </article>
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">Key &amp; scale lock</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">The engine detects the sample's key; pads snap to a scale (Minor, Dorian, Major, Pentatonic, Free) so every pitched chop stays in tune. Never locked in — pick any root.</p>
+        </article>
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">Rear 4-bus FX rack</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Formant/pitch, bitcrusher, ping-pong delay and plate reverb in parallel, with a 16×4 per-pad send matrix — then HPF/LPF, tape saturation and a beat-synced duck on the master.</p>
+        </article>
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">Drag MIDI + MIDI out</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Drag the current pattern straight into your DAW as a .mid file, or send MIDI out to drive any other instrument. Studio One gets a Drum Editor map for the pads.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="studio-card rounded-2xl p-6 md:p-8 mb-6" aria-labelledby="how-heading">
+      <h2 id="how-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-5">How it works</h2>
+      <ol class="grid grid-cols-1 md:grid-cols-3 gap-6 list-none">
+        <li class="relative pl-8">
+          <span class="absolute left-0 top-0 font-mono text-2xl font-black text-amber-300/60">01</span>
+          <h3 class="text-white font-bold tracking-tight mb-2">Drop in a vocal</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Drag a phrase onto the sample deck — the engine detects its key and slices it into 16 transient-accurate chunks.</p>
+        </li>
+        <li class="relative pl-8">
+          <span class="absolute left-0 top-0 font-mono text-2xl font-black text-amber-300/60">02</span>
+          <h3 class="text-white font-bold tracking-tight mb-2">Program the groove</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Paint slices, velocity and gates on the 16-step lane. Swing, humanize and ratchet until the chop sits in the pocket.</p>
+        </li>
+        <li class="relative pl-8">
+          <span class="absolute left-0 top-0 font-mono text-2xl font-black text-amber-300/60">03</span>
+          <h3 class="text-white font-bold tracking-tight mb-2">Shape &amp; drag</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Send pads through the FX rack, then drag the pattern into your DAW as MIDI — or keep it playing inside Samurai Chop.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="studio-card rounded-2xl p-6 md:p-8 mb-6" aria-labelledby="roadmap-heading">
+      <h2 id="roadmap-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-5">Release roadmap</h2>
+      <ul class="space-y-4 text-sm">
+        <li class="flex items-start gap-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5"></span>
+          <div><span class="text-slate-200 font-semibold">Done — slicing, pads, sequencer, FX rack, scale lock, MIDI export</span><br><span class="text-slate-500">All core engine phases are implemented and headless-tested in development builds.</span></div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse mt-1.5"></span>
+          <div><span class="text-slate-200 font-semibold">Next — in-DAW verification &amp; private beta</span><br><span class="text-slate-500">Final DAW passes (Studio One first), installer and licensing polish, then the beta invites go out in waitlist order.</span></div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-600 mt-1.5"></span>
+          <div><span class="text-slate-500 font-semibold">Release</span><br><span class="text-slate-500">Free core + one-time Pro unlock, same model as DAWReel. Waitlist members get the beta first and intro pricing.</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- SPECS -->
+    <section class="studio-card rounded-2xl p-6 md:p-8 mb-6" aria-labelledby="specs-heading">
+      <h2 id="specs-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-5">Specifications</h2>
+      <div class="overflow-x-auto">
+        <table class="spec-table">
+          <tbody>
+            <tr><td class="col-head">Type</td><td>Virtual instrument (VST3 Instrument / AU aumu)</td></tr>
+            <tr><td class="col-head">Formats</td><td>VST3 · AU · Standalone</td></tr>
+            <tr><td class="col-head">Platform</td><td>macOS 12 or later · Apple Silicon &amp; Intel</td></tr>
+            <tr><td class="col-head">Audio</td><td>Stereo in/out · 16 voice pads · 46 ms constant PDC</td></tr>
+            <tr><td class="col-head">Pad MIDI map</td><td>Pads 1–16 = notes 36–51 (C1–D#2)</td></tr>
+            <tr><td class="col-head">Status</td><td>In development — v0.22.0 · waitlist open</td></tr>
+            <tr><td class="col-head">Pricing</td><td>Free core + one-time Pro unlock (announced with beta)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="studio-card rounded-2xl p-6 md:p-8 mb-6" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-5">Samurai Chop FAQ</h2>
+      <div class="faq space-y-3">
+        <details>
+          <summary>What is Samurai Chop?</summary>
+          <div class="faq-body">Samurai Chop is a groove-matched vocal slicer virtual instrument for macOS (VST3/AU/Standalone). You load a vocal phrase, it slices it into 16 transient-accurate pads, and you play them through a 16-step sequencer synced to your DAW's tempo — instant funk, house and UKG vocal chops.</div>
+        </details>
+        <details>
+          <summary>When does Samurai Chop come out?</summary>
+          <div class="faq-body">Samurai Chop is in active development (v0.22.0) with a private beta planned. Join the waitlist by emailing hello@hybridoverlords.com with the subject "Samurai Chop waitlist" to get first access and intro pricing.</div>
+        </details>
+        <details>
+          <summary>How much will Samurai Chop cost?</summary>
+          <div class="faq-body">Samurai Chop will follow the same free-core + Pro model as DAWReel: the pad bank, slicing, sequencer and master polish are free, and a one-time Pro unlock adds the rear FX rack, tape/duck, MUTATE and MIDI export. Final pricing will be announced with the beta.</div>
+        </details>
+        <details>
+          <summary>Which formats and DAWs are supported?</summary>
+          <div class="faq-body">VST3 and AU on macOS 12 or later, plus a Standalone app — Studio One, Logic Pro, Ableton Live, REAPER, Bitwig and Cubase. It also includes Studio One extensions: a Drum Editor map for the 16 pads and track-context integration.</div>
+        </details>
+        <details>
+          <summary>What does the scale lock do?</summary>
+          <div class="faq-body">The scale lock keeps every pad in tune with the loaded sample's detected key. Choose KEY (AUTO detects the sample's key, or pick any root) and SCALE (Minor, Dorian, Major, Pentatonic, Free) — pitched pads stay musical no matter how far you shift them.</div>
+        </details>
+        <details>
+          <summary>Can I export the pattern as MIDI?</summary>
+          <div class="faq-body">Yes — the sequencer pattern can be dragged straight into your DAW as a .mid file, and Samurai Chop also sends MIDI out so the pattern can drive any other instrument. MIDI export and MIDI out are Pro features.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="text-center pt-4">
+      <h2 class="text-2xl md:text-3xl font-black tracking-tight text-white mb-3">First in line for the beta.</h2>
+      <p class="text-slate-400 text-sm md:text-base mb-6">One email puts you on the list — beta invites go out in order, with intro pricing.</p>
+      <a href="mailto:hello@hybridoverlords.com?subject=Samurai%20Chop%20waitlist" class="btn-neon inline-flex items-center gap-2.5 px-6 py-3 rounded-lg text-xs font-mono uppercase tracking-widest">Join the Waitlist <span>→</span></a>
+    </section>
+
+  </main>
+
+  {{include:partials/footer.html}}
+
+  <script>
+{{include:partials/decor.js}}
+  </script>
+</body>
+</html>

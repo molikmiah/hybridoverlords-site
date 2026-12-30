@@ -1,0 +1,13 @@
+{
+  "name": "hybridoverlords-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "hybridoverlords.com — static marketing site for Hybrid Overlords plugins (DAWReel, Samurai Chop, ChordSmith)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

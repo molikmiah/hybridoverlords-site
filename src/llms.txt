@@ -1,0 +1,29 @@
+# Hybrid Overlords
+
+> Hybrid Overlords is an independent music software studio. We build macOS audio and MIDI
+> plugins for electronic producers — DAWReel, Samurai Chop and ChordSmith — and publish
+> house and tech house studio sessions on YouTube. Formats: VST3, AU (and AU MIDI FX for
+> ChordSmith), Standalone. Platform: macOS 12+, Apple Silicon and Intel.
+> Contact: hello@hybridoverlords.com.
+
+## Products
+
+- [DAWReel](https://hybridoverlords.com/dawreel/): Beat-locked 9:16 video & audio recorder
+  plugin. Records 1080×1920 vertical MP4 + stereo audio inside the DAW, auto-synced to the
+  transport. Webcam PiP, Split Stack, Live VFX. Free core, $5 one-time Pro unlock.
+  Available now (v1.7.0).
+- [Samurai Chop](https://hybridoverlords.com/samurai-chop/): Groove-matched vocal slicer
+  instrument. 16 transient-accurate pads, host-synced 16-step sequencer, 4-bus FX rack,
+  key & scale lock, drag-out MIDI. In development (v0.22.0), waitlist open.
+- [ChordSmith](https://hybridoverlords.com/chordsmith/): Scale-aware MIDI chord generator
+  (MIDI effect, generates no audio). 16-pad chord matrix, 8 modes, triad–13th + rootless
+  voicings, progression lane with DAW sync, arp/sequencer, drag-out MIDI. Private beta
+  dropping soon (v0.41.0).
+
+## More
+
+- [Full product reference and FAQs](https://hybridoverlords.com/llms-full.txt)
+- [YouTube channel](https://www.youtube.com/@HybridOverlords): studio sessions, track
+  breakdowns, sound design.
+- [Gumroad store](https://hybridoverlords.gumroad.com/): DAWReel Free and DAWReel Pro.
+- [Sitemap](https://hybridoverlords.com/sitemap.xml)

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samurai Chop — Vocal Slicer Plugin for macOS (VST3/AU)</title>
+  <meta name="description" content="Samurai Chop is a groove-matched vocal slicer for macOS: slice a vocal phrase into 16 transient-accurate pads and play them through a host-synced 16-step sequencer. VST3/AU instrument, coming soon — join the waitlist." />
+  <link rel="canonical" href="https://hybridoverlords.com/samurai-chop/" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hybrid Overlords" />
+  <meta property="og:title" content="Samurai Chop — Groove-Matched Vocal Slicer Plugin (Coming Soon)" />
+  <meta property="og:description" content="Load a vocal, slice it into 16 transient-accurate pads, and play it through a host-synced 16-step sequencer. macOS VST3/AU instrument — join the waitlist for the beta." />
+  <meta property="og:url" content="https://hybridoverlords.com/samurai-chop/" />
+  <meta property="og:image" content="https://hybridoverlords.com/images/og-samurai-chop.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Samurai Chop — Groove-Matched Vocal Slicer Plugin (Coming Soon)" />
+  <meta name="twitter:description" content="16 transient-accurate vocal pads + host-synced 16-step sequencer. macOS VST3/AU. Join the waitlist." />
+  <meta name="twitter:image" content="https://hybridoverlords.com/images/og-samurai-chop.jpg" />
+  <link rel="icon" type="image/png" href="../images/favicon.png" />
+  <link rel="apple-touch-icon" href="../images/favicon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Samurai Chop",
+        "url": "https://hybridoverlords.com/samurai-chop/",
+        "description": "Samurai Chop is a groove-matched vocal slicer instrument for macOS (VST3/AU/Standalone). It slices a vocal phrase into 16 transient-accurate pads and plays them through a host-synced 16-step sequencer with a 4-bus FX rack.",
+        "image": "https://hybridoverlords.com/images/samurai-chop-ui.jpg",
+        "operatingSystem": "macOS 12+",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "Virtual Instrument",
+        "publisher": { "@id": "https://hybridoverlords.com/#org" },
+        "offers": {
+          "@type": "Offer",
+          "availability": "https://schema.org/PreOrder",
+          "url": "https://hybridoverlords.com/samurai-chop/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Samurai Chop?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Samurai Chop is a groove-matched vocal slicer virtual instrument for macOS (VST3/AU/Standalone). You load a vocal phrase, it slices it into 16 transient-accurate pads, and you play them through a 16-step sequencer synced to your DAW's tempo — instant funk, house and UKG vocal chops." }
+          },
+          {
+            "@type": "Question",
+            "name": "When does Samurai Chop come out?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Samurai Chop is in active development (v0.22.0) with a private beta planned. Join the waitlist by emailing hello@hybridoverlords.com with the subject 'Samurai Chop waitlist' to get first access and intro pricing." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much will Samurai Chop cost?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Samurai Chop will follow the same free-core + Pro model as DAWReel: the pad bank, slicing, sequencer and master polish are free, and a one-time Pro unlock adds the rear FX rack, tape/duck, MUTATE and MIDI export. Final pricing will be announced with the beta." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which formats and DAWs are supported?",
+            "acceptedAnswer": { "@type": "Answer", "text": "VST3 and AU on macOS 12 or later, plus a Standalone app — Studio One, Logic Pro, Ableton Live, REAPER, Bitwig and Cubase. It also includes Studio One extensions: a Drum Editor map for the 16 pads and track-context integration." }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the scale lock do?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The scale lock keeps every pad in tune with the loaded sample's detected key. Choose KEY (AUTO detects the sample's key, or pick any root) and SCALE (Minor, Dorian, Major, Pentatonic, Free) — pitched pads stay musical no matter how far you shift them." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I export the pattern as MIDI?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes — the sequencer pattern can be dragged straight into your DAW as a .mid file, and Samurai Chop also sends MIDI out so the pattern can drive any other instrument. MIDI export and MIDI out are Pro features." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,Menlo,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}body{--tw-bg-opacity:1;background-color:rgb(6 8 11/var(--tw-bg-opacity,1));--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1));overflow-x:hidden}::-moz-selection{background:#22d3ee;color:#000}::selection{background:#22d3ee;color:#000}.cyber-grid{background-size:48px 48px;background-image:linear-gradient(90deg,rgba(34,211,238,.04) 1px,transparent 0),linear-gradient(180deg,rgba(52,211,153,.04) 1px,transparent 0)}.studio-card{background:linear-gradient(160deg,rgba(17,22,30,.82),rgba(10,13,18,.92));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid hsla(0,0%,100%,.08);box-shadow:0 20px 50px rgba(0,0,0,.65),inset 0 1px 0 hsla(0,0%,100%,.08);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}.studio-card.card-link:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.35);box-shadow:0 24px 60px rgba(0,0,0,.75),0 0 25px rgba(34,211,238,.12)}@keyframes hoverFloat{0%,to{transform:translateY(0);filter:drop-shadow(0 0 22px rgba(34,211,238,.28))}50%{transform:translateY(-6px);filter:drop-shadow(0 0 32px rgba(52,211,153,.38))}}.logo-float{animation:hoverFloat 5s ease-in-out infinite}@keyframes eqPulse{0%,to{transform:scaleY(.25)}50%{transform:scaleY(1)}}.eq-bar{transform-origin:bottom;animation:eqPulse 1.1s ease-in-out infinite}.btn-neon{background:linear-gradient(90deg,#06b6d4,#10b981);color:#040608;font-weight:800;box-shadow:0 0 22px rgba(34,211,238,.35);transition:all .2s ease}.btn-neon:hover{box-shadow:0 0 32px rgba(52,211,153,.6);transform:translateY(-1px)}.btn-ghost{display:inline-flex;align-items:center;gap:.5rem;border-radius:.5rem;border-width:1px;border-color:hsla(0,0%,100%,.15);background-color:hsla(0,0%,100%,.04);padding:.75rem 1rem;font-family:JetBrains Mono,Menlo,monospace;font-size:.75rem;line-height:1rem;text-transform:uppercase;letter-spacing:.1em;--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1));transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.btn-ghost:hover{border-color:hsla(0,0%,100%,.3);background-color:hsla(0,0%,100%,.08);--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.chip{display:inline-flex;align-items:center;gap:.375rem;border-radius:.25rem;border-width:1px;border-color:hsla(0,0%,100%,.1);background-color:rgba(0,0,0,.4);padding:.375rem .625rem;font-family:JetBrains Mono,Menlo,monospace;font-size:10px;text-transform:uppercase;letter-spacing:.05em;--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.chip-accent{border-color:rgba(34,211,238,.25);background-color:rgba(34,211,238,.1);--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1))}.chip-emerald{border-color:rgba(52,211,153,.25)}.badge-live,.chip-emerald{background-color:rgba(16,185,129,.1);--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.badge-live{display:flex;align-items:center;gap:.375rem;border-radius:.25rem;border-width:1px;border-color:rgba(52,211,153,.25);padding:.25rem .625rem;font-family:JetBrains Mono,Menlo,monospace;font-size:10px;text-transform:uppercase;letter-spacing:.2em}.badge-soon{border-radius:.25rem;border-width:1px;border-color:rgba(251,191,36,.25);background-color:rgba(245,158,11,.1);color:rgb(252 211 77/var(--tw-text-opacity,1))}.badge-soon,.badge-waitlist{display:flex;align-items:center;gap:.375rem;padding:.25rem .625rem;font-family:JetBrains Mono,Menlo,monospace;font-size:10px;text-transform:uppercase;letter-spacing:.2em;--tw-text-opacity:1}.badge-waitlist{border-radius:.25rem;border-width:1px;border-color:rgba(34,211,238,.2);background-color:rgba(6,182,212,.1);color:rgb(103 232 249/var(--tw-text-opacity,1))}.prose-page p{margin-bottom:1rem;font-size:.875rem;line-height:1.25rem;line-height:1.625;--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}@media (min-width:768px){.prose-page p{font-size:1rem;line-height:1.5rem}}.prose-page strong{font-weight:600;--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.prose-page h2{margin-bottom:1rem;font-size:1.25rem;line-height:1.75rem;font-weight:900;letter-spacing:-.025em;--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}@media (min-width:768px){.prose-page h2{font-size:1.5rem;line-height:2rem}}.prose-page h3{margin-bottom:.5rem;font-size:1rem;line-height:1.5rem;font-weight:700;letter-spacing:-.025em;--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}@media (min-width:768px){.prose-page h3{font-size:1.125rem;line-height:1.75rem}}.prose-page ul{margin-bottom:1rem;list-style-position:inside;list-style-type:disc}.prose-page ul>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.prose-page ul{font-size:.875rem;line-height:1.25rem;line-height:1.625;--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}@media (min-width:768px){.prose-page ul{font-size:1rem;line-height:1.5rem}}.prose-page li::marker{color:#22d3ee}.spec-table{width:100%;overflow:hidden;border-radius:.75rem;border-width:1px;border-color:hsla(0,0%,100%,.1);text-align:left;font-size:.875rem;line-height:1.25rem}.spec-table th{border-bottom-width:1px;border-color:hsla(0,0%,100%,.1);background-color:hsla(0,0%,100%,.03);padding:.75rem 1rem;font-family:JetBrains Mono,Menlo,monospace;font-size:10px;text-transform:uppercase;letter-spacing:.2em;--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.spec-table td{border-bottom-width:1px;border-color:hsla(0,0%,100%,.05);padding:.75rem 1rem;vertical-align:top;--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.spec-table tr:last-child td{border-bottom-width:0}.spec-table .col-head{font-family:JetBrains Mono,Menlo,monospace;font-size:10px;text-transform:uppercase;letter-spacing:.2em;--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.yes{font-weight:700;color:rgb(110 231 183/var(--tw-text-opacity,1))}.no,.yes{--tw-text-opacity:1}.no{color:rgb(71 85 105/var(--tw-text-opacity,1))}.pro-tag{display:inline-block;border-radius:.25rem;border-width:1px;border-color:rgba(34,211,238,.3);background-color:rgba(34,211,238,.1);padding:.125rem .375rem;font-family:JetBrains Mono,Menlo,monospace;font-size:9px;text-transform:uppercase;letter-spacing:.05em;--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1))}.faq details{overflow:hidden;border-radius:.75rem;border-width:1px;border-color:hsla(0,0%,100%,.1);background-color:rgba(0,0,0,.3)}.faq summary{display:flex;cursor:pointer;-webkit-user-select:none;-moz-user-select:none;user-select:none;list-style-type:none;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;font-size:.875rem;line-height:1.25rem;font-weight:600;--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";font-family:JetBrains Mono,Menlo,monospace;font-size:1.125rem;line-height:1.75rem;line-height:1;--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1));transition:transform .2s ease}.faq details[open] summary:after{content:"–"}.faq .faq-body{padding-left:1.25rem;padding-right:1.25rem;padding-bottom:1rem;font-size:.875rem;line-height:1.25rem;line-height:1.625;--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.notice-box{display:flex;width:100%;flex-wrap:wrap;align-items:center;justify-content:center;gap:.75rem;border-radius:.5rem;border-width:1px;border-color:rgba(16,185,129,.25);background-color:rgba(0,0,0,.5);padding:.75rem 1rem;text-align:center;font-family:JetBrains Mono,Menlo,monospace;font-size:.75rem;line-height:1rem;--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}@media (prefers-reduced-motion:reduce){.animate-ping,.animate-pulse,.eq-bar,.logo-float{animation:none!important}*{scroll-behavior:auto!important}}.pointer-events-none{pointer-events:none}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.left-0{left:0}.top-0{top:0}.z-0{z-index:0}.z-10{z-index:10}.mx-2{margin-left:.5rem;margin-right:.5rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-14{margin-bottom:3.5rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:.25rem}.mr-2{margin-right:.5rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-6{margin-top:1.5rem}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-12{height:3rem}.h-2{height:.5rem}.h-3{height:.75rem}.h-full{height:100%}.max-h-36{max-height:9rem}.min-h-screen{min-height:100vh}.w-0\.5{width:.125rem}.w-1\.5{width:.375rem}.w-2{width:.5rem}.w-auto{width:auto}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-5xl{max-width:64rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}@keyframes ping{75%,to{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0,0,.2,1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.list-none{list-style-type:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.scroll-smooth{scroll-behavior:smooth}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.border{border-width:1px}.border-t{border-top-width:1px}.border-cyan-400\/20{border-color:rgba(34,211,238,.2)}.border-cyan-400\/25{border-color:rgba(34,211,238,.25)}.border-cyan-400\/30{border-color:rgba(34,211,238,.3)}.border-emerald-400\/25{border-color:rgba(52,211,153,.25)}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/5{border-color:hsla(0,0%,100%,.05)}.border-white\/\[0\.06\]{border-color:hsla(0,0%,100%,.06)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-black\/50{background-color:rgba(0,0,0,.5)}.bg-cyan-300{--tw-bg-opacity:1;background-color:rgb(103 232 249/var(--tw-bg-opacity,1))}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238/var(--tw-bg-opacity,1))}.bg-cyan-400\/10{background-color:rgba(34,211,238,.1)}.bg-cyan-500\/10{background-color:rgba(6,182,212,.1)}.bg-emerald-300{--tw-bg-opacity:1;background-color:rgb(110 231 183/var(--tw-bg-opacity,1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500\/10{background-color:rgba(16,185,129,.1)}.bg-panel\/80{background-color:rgba(13,17,23,.8)}.bg-slate-600{--tw-bg-opacity:1;background-color:rgb(71 85 105/var(--tw-bg-opacity,1))}.bg-white\/\[0\.04\]{background-color:hsla(0,0%,100%,.04)}.bg-white\/\[0\.05\]{background-color:hsla(0,0%,100%,.05)}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-cyan-400{--tw-gradient-from:#22d3ee var(--tw-gradient-from-position);--tw-gradient-to:rgba(34,211,238,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-white{--tw-gradient-from:#fff var(--tw-gradient-from-position);--tw-gradient-to:hsla(0,0%,100%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-slate-200{--tw-gradient-to:rgba(226,232,240,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#e2e8f0 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-emerald-400{--tw-gradient-to:#34d399 var(--tw-gradient-to-position)}.to-slate-500{--tw-gradient-to:#64748b var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.object-contain{-o-object-fit:contain;object-fit:contain}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pl-8{padding-left:2rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:JetBrains Mono,Menlo,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-\[0\.18em\]{letter-spacing:.18em}.tracking-\[0\.22em\]{letter-spacing:.22em}.tracking-\[0\.2em\]{letter-spacing:.2em}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-300\/60{color:rgba(252,211,77,.6)}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238/var(--tw-text-opacity,1))}.text-cyan-400\/60{color:rgba(34,211,238,.6)}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-emerald-400\/60{color:rgba(52,211,153,.6)}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.selection\:bg-cyan-400 ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(34 211 238/var(--tw-bg-opacity,1))}.selection\:bg-cyan-400 ::selection{--tw-bg-opacity:1;background-color:rgb(34 211 238/var(--tw-bg-opacity,1))}.selection\:text-black ::-moz-selection{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.selection\:text-black ::selection{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.selection\:bg-cyan-400::-moz-selection{--tw-bg-opacity:1;background-color:rgb(34 211 238/var(--tw-bg-opacity,1))}.selection\:bg-cyan-400::selection{--tw-bg-opacity:1;background-color:rgb(34 211 238/var(--tw-bg-opacity,1))}.selection\:text-black::-moz-selection{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.selection\:text-black::selection{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.hover\:border-cyan-400\/40:hover{border-color:rgba(34,211,238,.4)}.hover\:bg-cyan-500\/15:hover{background-color:rgba(6,182,212,.15)}.hover\:text-amber-300:hover{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.hover\:text-cyan-200:hover{--tw-text-opacity:1;color:rgb(165 243 252/var(--tw-text-opacity,1))}.hover\:text-cyan-300:hover{--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1))}.hover\:text-cyan-400:hover{--tw-text-opacity:1;color:rgb(34 211 238/var(--tw-text-opacity,1))}.hover\:text-emerald-300:hover{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.hover\:text-emerald-400:hover{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:inline{display:inline}.sm\:flex-row{flex-direction:row}}@media (min-width:768px){.md\:max-h-44{max-height:11rem}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:gap-5{gap:1.25rem}.md\:p-8{padding:2rem}.md\:py-14{padding-top:3.5rem;padding-bottom:3.5rem}.md\:py-16{padding-top:4rem;padding-bottom:4rem}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-6xl{font-size:3.75rem;line-height:1}.md\:text-base{font-size:1rem;line-height:1.5rem}}
+</style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-cyan-400 selection:text-black">
+
+  <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <div class="fixed inset-0 cyber-grid pointer-events-none z-0"></div>
+
+  <!-- Minimal Top Navigation -->
+<header class="relative z-10 max-w-5xl w-full mx-auto px-6 pt-6 flex items-center justify-between">
+  <a href="../" class="flex items-center gap-2.5" aria-label="Hybrid Overlords home">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+    <span class="font-mono text-[11px] tracking-[0.22em] text-slate-400 uppercase">Studio Transmission // Online</span>
+  </a>
+
+  <nav class="flex items-center gap-4 md:gap-5 text-xs font-mono tracking-wider uppercase" aria-label="Main navigation">
+    <a href="../dawreel/" class="text-slate-400 hover:text-cyan-300 transition">DAWReel</a>
+    <a href="../samurai-chop/" class="text-slate-400 hover:text-amber-300 transition">Samurai Chop</a>
+    <a href="../chordsmith/" class="text-slate-400 hover:text-emerald-300 transition">ChordSmith</a>
+    <a href="https://www.youtube.com/@HybridOverlords" target="_blank" rel="noopener noreferrer" class="hidden sm:inline text-slate-400 hover:text-cyan-300 transition">YouTube</a>
+  </nav>
+</header>
+
+
+  <main class="relative z-10 max-w-5xl w-full mx-auto px-6 py-10 md:py-14">
+
+    <!-- BREADCRUMB -->
+    <nav aria-label="Breadcrumb" class="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500 mb-8">
+      <a href="../" class="hover:text-cyan-300 transition">Home</a>
+      <span class="mx-2 text-slate-600">/</span>
+      <span class="text-slate-300">Samurai Chop</span>
+    </nav>
+
+    <!-- HERO -->
+    <header class="text-center mb-12">
+      <div class="flex items-center justify-center gap-3 mb-5">
+        <span class="badge-waitlist"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>Waitlist Open · In Development</span>
+        <span class="font-mono text-[11px] text-slate-500">macOS 12+ • VST3 / AU / Standalone</span>
+      </div>
+      <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white mb-3">
+        SAMURAI <span class="text-amber-300">CHOP</span>
+      </h1>
+      <p class="text-slate-300 font-mono text-sm md:text-base tracking-wide mb-4">
+        Groove-Matched Vocal Slicer
+      </p>
+      <p class="max-w-2xl mx-auto text-slate-400 text-sm md:text-base leading-relaxed mb-8">
+        Samurai Chop is a <strong>vocal slicer virtual instrument for macOS</strong> that chops a loaded vocal phrase into <strong>16 transient-accurate pads</strong> and plays them through a <strong>host-synced 16-step sequencer</strong>. Funk, house and UKG vocal grooves — without cutting audio by hand.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
+        <a href="mailto:hello@hybridoverlords.com?subject=Samurai%20Chop%20waitlist" class="btn-neon inline-flex items-center gap-2.5 px-6 py-3 rounded-lg text-xs font-mono uppercase tracking-widest">
+          Join the Waitlist <span>→</span>
+        </a>
+        <a href="https://www.youtube.com/@HybridOverlords" target="_blank" rel="noopener noreferrer" class="btn-ghost">Watch development clips</a>
+      </div>
+      <img
+        src="../images/samurai-chop-ui.jpg"
+        alt="Samurai Chop plugin interface — 16-pad vocal slicer with 16-step sequencer and FX rack"
+        width="1600" height="1006"
+        class="w-full rounded-2xl border border-white/10 shadow-2xl"
+      />
+      <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500 mt-3">Development build v0.22.0 — interface shown is a work in progress</p>
+    </header>
+
+    <!-- WHAT IS IT -->
+    <section class="studio-card rounded-2xl p-6 md:p-8 mb-6" aria-labelledby="what-heading">
+      <h2 id="what-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-4">What is Samurai Chop?</h2>
+      <div class="prose-page">
+        <p>
+          Samurai Chop is a <strong>groove-matched vocal slicer for macOS</strong> (VST3, AU and Standalone). Drop in a vocal phrase — wav, aiff, flac or mp3 — and the engine detects up to 16 transient slices with zero-crossing snapping, shown on a zoomable peak + RMS waveform you can fine-tune by dragging the slice markers. Each slice becomes a pad on a 16-pad MPC bank.
+        </p>
+        <p>
+          The pads feed a <strong>16-step sequencer synced to your host's tempo</strong>, so chops always land on the grid — swing, humanize, probability, ratchets and one-shot firing included. Colour the result through a rear 4-bus FX rack (formant/pitch, bitcrusher, ping-pong delay, plate reverb) with a per-pad send matrix, then polish with HPF/LPF, tape saturation and a duck pump that breathes with the beat.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-2">
+        <span class="chip">16 Transient Pads</span>
+        <span class="chip">16-Step Sequencer</span>
+        <span class="chip">Key &amp; Scale Lock</span>
+        <span class="chip chip-accent">4-Bus FX Rack</span>
+        <span class="chip chip-accent">Drag MIDI</span>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section aria-labelledby="features-heading" class="mb-6">
+      <h2 id="features-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-5">Feature map</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">Sample deck</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Drag &amp; drop a vocal (wav/aiff/flac/mp3), auto-detect 16 transient slices with zero-crossing snapping, inspect peak + RMS waveform, drag slice markers, zoom and pan.</p>
+        </article>
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">16-pad MPC bank</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Per-pad pitch, fine, gain, fades, decay, reverse, loop, normalise and choke groups A/B — plus a RAW mode that plays the original phrase untouched at unity gain.</p>
+        </article>
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">Host-synced 16-step sequencer</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Four lanes — slice, velocity, gate and probability — with per-step reverse, ratchets 1–4×, swing, humanize, draggable loop length and one-shot. Groove presets: House, Tech, UKG, Disco, Init.</p>
+        </article>
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">Key &amp; scale lock</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">The engine detects the sample's key; pads snap to a scale (Minor, Dorian, Major, Pentatonic, Free) so every pitched chop stays in tune. Never locked in — pick any root.</p>
+        </article>
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">Rear 4-bus FX rack</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Formant/pitch, bitcrusher, ping-pong delay and plate reverb in parallel, with a 16×4 per-pad send matrix — then HPF/LPF, tape saturation and a beat-synced duck on the master.</p>
+        </article>
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">Drag MIDI + MIDI out</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Drag the current pattern straight into your DAW as a .mid file, or send MIDI out to drive any other instrument. Studio One gets a Drum Editor map for the pads.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="studio-card rounded-2xl p-6 md:p-8 mb-6" aria-labelledby="how-heading">
+      <h2 id="how-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-5">How it works</h2>
+      <ol class="grid grid-cols-1 md:grid-cols-3 gap-6 list-none">
+        <li class="relative pl-8">
+          <span class="absolute left-0 top-0 font-mono text-2xl font-black text-amber-300/60">01</span>
+          <h3 class="text-white font-bold tracking-tight mb-2">Drop in a vocal</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Drag a phrase onto the sample deck — the engine detects its key and slices it into 16 transient-accurate chunks.</p>
+        </li>
+        <li class="relative pl-8">
+          <span class="absolute left-0 top-0 font-mono text-2xl font-black text-amber-300/60">02</span>
+          <h3 class="text-white font-bold tracking-tight mb-2">Program the groove</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Paint slices, velocity and gates on the 16-step lane. Swing, humanize and ratchet until the chop sits in the pocket.</p>
+        </li>
+        <li class="relative pl-8">
+          <span class="absolute left-0 top-0 font-mono text-2xl font-black text-amber-300/60">03</span>
+          <h3 class="text-white font-bold tracking-tight mb-2">Shape &amp; drag</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Send pads through the FX rack, then drag the pattern into your DAW as MIDI — or keep it playing inside Samurai Chop.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="studio-card rounded-2xl p-6 md:p-8 mb-6" aria-labelledby="roadmap-heading">
+      <h2 id="roadmap-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-5">Release roadmap</h2>
+      <ul class="space-y-4 text-sm">
+        <li class="flex items-start gap-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5"></span>
+          <div><span class="text-slate-200 font-semibold">Done — slicing, pads, sequencer, FX rack, scale lock, MIDI export</span><br><span class="text-slate-500">All core engine phases are implemented and headless-tested in development builds.</span></div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse mt-1.5"></span>
+          <div><span class="text-slate-200 font-semibold">Next — in-DAW verification &amp; private beta</span><br><span class="text-slate-500">Final DAW passes (Studio One first), installer and licensing polish, then the beta invites go out in waitlist order.</span></div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-600 mt-1.5"></span>
+          <div><span class="text-slate-500 font-semibold">Release</span><br><span class="text-slate-500">Free core + one-time Pro unlock, same model as DAWReel. Waitlist members get the beta first and intro pricing.</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- SPECS -->
+    <section class="studio-card rounded-2xl p-6 md:p-8 mb-6" aria-labelledby="specs-heading">
+      <h2 id="specs-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-5">Specifications</h2>
+      <div class="overflow-x-auto">
+        <table class="spec-table">
+          <tbody>
+            <tr><td class="col-head">Type</td><td>Virtual instrument (VST3 Instrument / AU aumu)</td></tr>
+            <tr><td class="col-head">Formats</td><td>VST3 · AU · Standalone</td></tr>
+            <tr><td class="col-head">Platform</td><td>macOS 12 or later · Apple Silicon &amp; Intel</td></tr>
+            <tr><td class="col-head">Audio</td><td>Stereo in/out · 16 voice pads · 46 ms constant PDC</td></tr>
+            <tr><td class="col-head">Pad MIDI map</td><td>Pads 1–16 = notes 36–51 (C1–D#2)</td></tr>
+            <tr><td class="col-head">Status</td><td>In development — v0.22.0 · waitlist open</td></tr>
+            <tr><td class="col-head">Pricing</td><td>Free core + one-time Pro unlock (announced with beta)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="studio-card rounded-2xl p-6 md:p-8 mb-6" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-5">Samurai Chop FAQ</h2>
+      <div class="faq space-y-3">
+        <details>
+          <summary>What is Samurai Chop?</summary>
+          <div class="faq-body">Samurai Chop is a groove-matched vocal slicer virtual instrument for macOS (VST3/AU/Standalone). You load a vocal phrase, it slices it into 16 transient-accurate pads, and you play them through a 16-step sequencer synced to your DAW's tempo — instant funk, house and UKG vocal chops.</div>
+        </details>
+        <details>
+          <summary>When does Samurai Chop come out?</summary>
+          <div class="faq-body">Samurai Chop is in active development (v0.22.0) with a private beta planned. Join the waitlist by emailing hello@hybridoverlords.com with the subject "Samurai Chop waitlist" to get first access and intro pricing.</div>
+        </details>
+        <details>
+          <summary>How much will Samurai Chop cost?</summary>
+          <div class="faq-body">Samurai Chop will follow the same free-core + Pro model as DAWReel: the pad bank, slicing, sequencer and master polish are free, and a one-time Pro unlock adds the rear FX rack, tape/duck, MUTATE and MIDI export. Final pricing will be announced with the beta.</div>
+        </details>
+        <details>
+          <summary>Which formats and DAWs are supported?</summary>
+          <div class="faq-body">VST3 and AU on macOS 12 or later, plus a Standalone app — Studio One, Logic Pro, Ableton Live, REAPER, Bitwig and Cubase. It also includes Studio One extensions: a Drum Editor map for the 16 pads and track-context integration.</div>
+        </details>
+        <details>
+          <summary>What does the scale lock do?</summary>
+          <div class="faq-body">The scale lock keeps every pad in tune with the loaded sample's detected key. Choose KEY (AUTO detects the sample's key, or pick any root) and SCALE (Minor, Dorian, Major, Pentatonic, Free) — pitched pads stay musical no matter how far you shift them.</div>
+        </details>
+        <details>
+          <summary>Can I export the pattern as MIDI?</summary>
+          <div class="faq-body">Yes — the sequencer pattern can be dragged straight into your DAW as a .mid file, and Samurai Chop also sends MIDI out so the pattern can drive any other instrument. MIDI export and MIDI out are Pro features.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="text-center pt-4">
+      <h2 class="text-2xl md:text-3xl font-black tracking-tight text-white mb-3">First in line for the beta.</h2>
+      <p class="text-slate-400 text-sm md:text-base mb-6">One email puts you on the list — beta invites go out in order, with intro pricing.</p>
+      <a href="mailto:hello@hybridoverlords.com?subject=Samurai%20Chop%20waitlist" class="btn-neon inline-flex items-center gap-2.5 px-6 py-3 rounded-lg text-xs font-mono uppercase tracking-widest">Join the Waitlist <span>→</span></a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+<footer class="relative z-10 max-w-5xl w-full mx-auto px-6 py-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-slate-500">
+  <div>© 2026 HYBRID OVERLORDS. ALL RIGHTS RESERVED.</div>
+  <div class="flex items-center gap-3 flex-wrap justify-center">
+    <a href="../dawreel/" class="hover:text-cyan-400 transition">DAWREEL</a>
+    <span>•</span>
+    <a href="../samurai-chop/" class="hover:text-amber-300 transition">SAMURAI CHOP</a>
+    <span>•</span>
+    <a href="../chordsmith/" class="hover:text-emerald-400 transition">CHORDSMITH</a>
+    <span>•</span>
+    <a href="https://www.youtube.com/@HybridOverlords" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition">YOUTUBE</a>
+    <span>•</span>
+    <a href="mailto:hello@hybridoverlords.com" class="hover:text-cyan-400 transition">HELLO@HYBRIDOVERLORDS.COM</a>
+  </div>
+</footer>
+
+
+  <script>
+    // =========================================================================
+    // DECOR: ANIMATED CYAN-TO-EMERALD DUAL SINE WAVEFORM + PARTICLE CANVAS
+    // =========================================================================
+    (function () {
+      const canvas = document.getElementById('bg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width, height, particles = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (let i = 0; i < 45; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.6 + 0.4,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          cyan: Math.random() > 0.5
+        });
+      }
+
+      let phase = 0;
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        phase += 0.015;
+
+        // Subtle ambient radial glow behind hero
+        const glow = ctx.createRadialGradient(width / 2, height * 0.35, 10, width / 2, height * 0.35, width * 0.45);
+        glow.addColorStop(0, 'rgba(34, 211, 238, 0.07)');
+        glow.addColorStop(0.5, 'rgba(52, 211, 153, 0.03)');
+        glow.addColorStop(1, 'rgba(6, 8, 11, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, width, height);
+
+        // Draw 3 layered synth harmonic waves
+        for (let w = 0; w < 3; w++) {
+          ctx.beginPath();
+          const grad = ctx.createLinearGradient(0, 0, width, 0);
+          grad.addColorStop(0, 'rgba(34, 211, 238, 0)');
+          grad.addColorStop(0.3, w === 0 ? 'rgba(34, 211, 238, 0.22)' : 'rgba(52, 211, 153, 0.14)');
+          grad.addColorStop(0.7, 'rgba(52, 211, 153, 0.22)');
+          grad.addColorStop(1, 'rgba(52, 211, 153, 0)');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = w === 0 ? 1.5 : 1;
+
+          for (let x = 0; x <= width; x += 8) {
+            const y =
+              height * 0.48 +
+              Math.sin(x * 0.004 + phase + w * 1.2) * (28 + w * 10) +
+              Math.cos(x * 0.009 - phase * 1.3) * 12;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        // Draw drifting studio dust particles
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.cyan ? 'rgba(34, 211, 238, 0.35)' : 'rgba(52, 211, 153, 0.35)';
+          ctx.fill();
+        });
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // =========================================================================
+    // DECOR: MINI SPECTRUM VISUALIZER BARS (only where #mini-spectrum exists)
+    // =========================================================================
+    (function () {
+      const spectrum = document.getElementById('mini-spectrum');
+      if (!spectrum) return;
+      const barCount = 28;
+      for (let i = 0; i < barCount; i++) {
+        const bar = document.createElement('div');
+        const isCyan = i < barCount / 2;
+        bar.className = `flex-1 rounded-t ${isCyan ? 'bg-cyan-400/70' : 'bg-emerald-400/70'}`;
+        bar.style.height = `${20 + Math.random() * 75}%`;
+        bar.style.transition = 'height 0.18s ease';
+        spectrum.appendChild(bar);
+      }
+      setInterval(() => {
+        Array.from(spectrum.children).forEach((bar, idx) => {
+          const wave = Math.sin(Date.now() / 220 + idx * 0.45) * 35 + 45;
+          const jitter = Math.random() * 20;
+          bar.style.height = `${Math.min(95, Math.max(12, wave + jitter))}%`;
+        });
+      }, 180);
+    })();
+
+  </script>
+</body>
+</html>

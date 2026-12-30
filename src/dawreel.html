@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAWReel — 9:16 Video &amp; Audio Recorder Plugin for macOS</title>
+  <meta name="description" content="DAWReel records beat-locked 1080×1920 vertical video + stereo audio inside your DAW and exports a social-ready MP4. macOS VST3/AU plugin with webcam PiP, Split Stack and Live VFX. Free tier, $5 Pro." />
+  <link rel="canonical" href="https://hybridoverlords.com/dawreel/" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hybrid Overlords" />
+  <meta property="og:title" content="DAWReel — Beat-Locked 9:16 Video &amp; Audio Recorder Plugin" />
+  <meta property="og:description" content="Record 1080×1920 vertical video + stereo audio inside your DAW, auto-synced to the transport. Webcam PiP, Split Stack, Live VFX. macOS VST3/AU. Free tier, $5 Pro." />
+  <meta property="og:url" content="https://hybridoverlords.com/dawreel/" />
+  <meta property="og:image" content="https://hybridoverlords.com/images/og-dawreel.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DAWReel — Beat-Locked 9:16 Video &amp; Audio Recorder Plugin" />
+  <meta name="twitter:description" content="Record 1080×1920 vertical video + stereo audio inside your DAW. macOS VST3/AU. Free tier, $5 Pro." />
+  <meta name="twitter:image" content="https://hybridoverlords.com/images/og-dawreel.jpg" />
+  <link rel="icon" type="image/png" href="{{ASSETS}}images/favicon.png" />
+  <link rel="apple-touch-icon" href="{{ASSETS}}images/favicon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "DAWReel",
+        "url": "https://hybridoverlords.com/dawreel/",
+        "description": "DAWReel is a beat-locked 9:16 video and audio recorder plugin for macOS. It records 1080×1920 vertical video and stereo audio directly inside the DAW and exports a social-ready MP4.",
+        "image": "https://hybridoverlords.com/images/dawreel-cover.jpg",
+        "operatingSystem": "macOS 12+",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "Music Production Plugin",
+        "softwareVersion": "1.7.0",
+        "publisher": { "@id": "https://hybridoverlords.com/#org" },
+        "offers": {
+          "@type": "Offer",
+          "price": "5",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://hybridoverlords.gumroad.com/l/dawreel",
+          "description": "DAWReel Pro — one-time $5 unlock. Free tier available at https://hybridoverlords.gumroad.com/l/dawreel-free"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is DAWReel?",
+            "acceptedAnswer": { "@type": "Answer", "text": "DAWReel is a macOS plugin (VST3/AU/Standalone) that records beat-locked 1080×1920 vertical video and stereo audio directly from inside your DAW, then exports a social-ready MP4. It sits on the master bus, captures the DAW window with ScreenCaptureKit and the audio in-process, and auto-starts and stops on the transport." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is DAWReel free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes — DAWReel has a free tier that includes the full recording core: Blurred Fill and Center Crop layouts, live layout and pan, auto-record on play and auto-stop after 4 or 8 bars, and 1080×1920 export at 30 FPS with a subtle watermark. The $5 Pro unlock adds 60 FPS, 16-bar and loop takes, higher bitrates, no watermark, text overlays, unlimited webcam use and Live VFX." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which DAWs is DAWReel compatible with?",
+            "acceptedAnswer": { "@type": "Answer", "text": "DAWReel ships as VST3 and AU and runs in any macOS host that loads them, including Studio One, Logic Pro, Ableton Live, REAPER, Bitwig and Cubase, plus a Standalone app. Because it captures the DAW window and the in-process audio, it needs no loopback driver or system-audio routing." }
+          },
+          {
+            "@type": "Question",
+            "name": "What video quality does DAWReel export?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Exports are 1080×1920 vertical MP4 (H.264 video + AAC audio). The free tier records at 30 FPS / 8 Mbps; Pro adds 60 FPS, 12 Mbps HIGH and 18 Mbps PRO HEVC quality presets. Video and audio are stamped against one shared session start, so they stay in sync across pause and resume." }
+          },
+          {
+            "@type": "Question",
+            "name": "What are DAWReel Live VFX?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Live VFX is a Pro-only rack of four GPU effects — Beat Glitch, VHS Tape, RGB Split and Liquid Wave — that render in real time into both the live preview and the recorded MP4, so what you see in the plugin is exactly what lands in the exported video." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the webcam feature work in every DAW?",
+            "acceptedAnswer": { "@type": "Answer", "text": "In hosts that declare the macOS camera usage description (the Standalone, Ableton Live, Bitwig), the webcam captures in-process. In hosts that do not, including Studio One 8, DAWReel routes capture through the bundled DAWReel Camera helper app so the permission prompt belongs to the helper and the camera works in any host. Webcam use is a free trial of 3 recordings on Free and unlimited on Pro." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a Windows version of DAWReel?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Not yet. DAWReel is currently macOS only (macOS 12 or later, Apple Silicon or Intel). A Windows version is on the roadmap — join the mailing list by purchasing or emailing hello@hybridoverlords.com to be notified." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I install DAWReel?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Download from Gumroad and run the .pkg installer (one click) or drag the .dmg bundles into /Library/Audio/Plug-Ins/VST3 and /Library/Audio/Plug-Ins/Components. The plugin needs Screen Recording permission for the DAW window — grant it on first launch and restart your DAW." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  TAILWIND_CSS_INLINE
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-cyan-400 selection:text-black">
+
+  <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <div class="fixed inset-0 cyber-grid pointer-events-none z-0"></div>
+
+  {{include:partials/nav.html}}
+
+  <main class="relative z-10 max-w-5xl w-full mx-auto px-6 py-10 md:py-14">
+
+    <!-- BREADCRUMB -->
+    <nav aria-label="Breadcrumb" class="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500 mb-8">
+      <a href="/" class="hover:text-cyan-300 transition">Home</a>
+      <span class="mx-2 text-slate-600">/</span>
+      <span class="text-slate-300">DAWReel</span>
+    </nav>
+
+    <!-- HERO -->
+    <header class="text-center mb-12">
+      <div class="flex items-center justify-center gap-3 mb-5">
+        <span class="badge-live"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Available Now · v1.7.0</span>
+        <span class="font-mono text-[11px] text-slate-500">macOS 12+ • VST3 / AU / Standalone</span>
+      </div>
+      <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white mb-3">
+        DAW<span class="text-cyan-400">REEL</span>
+      </h1>
+      <p class="text-slate-300 font-mono text-sm md:text-base tracking-wide mb-4">
+        Beat-Locked 9:16 Video &amp; Audio Recorder Plugin
+      </p>
+      <p class="max-w-2xl mx-auto text-slate-400 text-sm md:text-base leading-relaxed mb-8">
+        DAWReel is a macOS plugin that records <strong>beat-locked 1080×1920 vertical video and stereo audio</strong> directly from inside your DAW — auto-starts on play, stops on the bar, and drops a social-ready MP4. No loopback drivers, no screen-recorder juggling, no editing.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
+        <a href="https://hybridoverlords.gumroad.com/l/dawreel" target="_blank" rel="noopener noreferrer" class="btn-neon inline-flex items-center gap-2.5 px-6 py-3 rounded-lg text-xs font-mono uppercase tracking-widest">
+          Buy Pro on Gumroad <span>→</span>
+        </a>
+        <a href="https://hybridoverlords.gumroad.com/l/dawreel-free" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+          Try Free <span>→</span>
+        </a>
+        <div class="flex items-baseline gap-2.5">
+          <span class="text-2xl font-black text-white tracking-tight">$5</span>
+          <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-300 border border-emerald-400/25 bg-emerald-500/10 px-2 py-1 rounded">
+            One-time · Pro
+          </span>
+        </div>
+      </div>
+      <img
+        src="{{ASSETS}}images/dawreel-cover.jpg"
+        alt="DAWReel — beat-locked 9:16 video and audio recorder plugin for macOS"
+        width="1600" height="900"
+        class="w-full rounded-2xl border border-white/10 shadow-2xl"
+      />
+    </header>
+
+    <!-- WHAT IS IT -->
+    <section class="studio-card rounded-2xl p-6 md:p-8 mb-6" aria-labelledby="what-heading">
+      <h2 id="what-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-4">What is DAWReel?</h2>
+      <div class="prose-page">
+        <p>
+          DAWReel is a <strong>beat-locked 9:16 video &amp; audio recorder plugin for macOS</strong> (VST3, AU and Standalone). Drop it on your master bus, pick a layout, and it captures the DAW window with ScreenCaptureKit while recording your session's stereo audio in-process — no system-audio routing or loopback driver required. Video and audio are stamped against one shared clock, so a 16-bar drop of your track exports as a perfectly synced, social-ready vertical MP4.
+        </p>
+        <p>
+          The recorder follows your transport: <strong>auto-record on play</strong>, <strong>auto-stop after 4, 8 or 16 bars</strong> (or loop), so every clip lands exactly on the grid — the whole clip is trimmed for you. And because the compositor runs on a Metal-backed CoreImage pipeline with hardware H.264 encoding, the export renders in real time while you keep working.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-2">
+        <span class="chip">9:16 Vertical</span>
+        <span class="chip">Beat-Locked</span>
+        <span class="chip">Stereo Audio</span>
+        <span class="chip">MP4 Export</span>
+        <span class="chip">Webcam PiP + Split Stack</span>
+        <span class="chip">Live Layout &amp; Pan</span>
+        <span class="chip chip-accent">Live VFX (Pro)</span>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section aria-labelledby="features-heading" class="mb-6">
+      <h2 id="features-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-5">Features</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">Beat-locked transport sync</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Auto-record on the rising edge of play, auto-stop after N bars from the host's ppq position. Clips always start and end on the grid — no trimming in an editor afterwards.</p>
+        </article>
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">In-process stereo audio</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">The master-bus audio is captured inside the plugin through a lock-free ring buffer — no Loopback, BlackHole or virtual cables. AAC 48 kHz stereo lands in the MP4 in perfect sync.</p>
+        </article>
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">Three live layouts</h3>
+          <p class="text-slate-400 text-sm leading-relaxed"><strong>Blurred Fill</strong> (blurred scale-to-fill backdrop + crisp centred DAW window), <strong>Center Crop</strong> (pannable 9:16 vertical crop) and <strong>Split Stack</strong> (webcam on top, DAW below). Switch or pan while recording — changes cross-fade into the final MP4.</p>
+        </article>
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">Webcam PiP + Split Stack</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Round corner PiP or split-screen webcam with real device picker (FaceTime HD, Continuity Camera, OBS Virtual Camera, externals). Free trial: 3 webcam recordings on Free, unlimited on Pro. Works in every host via the DAWReel Camera helper.</p>
+        </article>
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">Live VFX (Pro)</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">A four-slot GPU rack — <strong>Beat Glitch</strong>, <strong>VHS Tape</strong>, <strong>RGB Split</strong> and <strong>Liquid Wave</strong> — rendered live into the preview and baked into the recorded MP4. What you see is what exports.</p>
+        </article>
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">Retina-correct capture</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Capture is sized from the DAW window's real pixels on whichever display it sits — Retina 2×, external 1080p, scaled 4K — and re-arms if the window moves displays mid-session.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="studio-card rounded-2xl p-6 md:p-8 mb-6" aria-labelledby="how-heading">
+      <h2 id="how-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-5">How it works</h2>
+      <ol class="grid grid-cols-1 md:grid-cols-3 gap-6 list-none">
+        <li class="relative pl-8">
+          <span class="absolute left-0 top-0 font-mono text-2xl font-black text-cyan-400/60">01</span>
+          <h3 class="text-white font-bold tracking-tight mb-2">Drop it on the master bus</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Load DAWReel like any VST3/AU plugin and grant Screen Recording permission for your DAW window once.</p>
+        </li>
+        <li class="relative pl-8">
+          <span class="absolute left-0 top-0 font-mono text-2xl font-black text-cyan-400/60">02</span>
+          <h3 class="text-white font-bold tracking-tight mb-2">Pick a layout, press play</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Choose Blurred Fill, Center Crop or Split Stack — or just hit play and let auto-record catch the drop on the grid.</p>
+        </li>
+        <li class="relative pl-8">
+          <span class="absolute left-0 top-0 font-mono text-2xl font-black text-cyan-400/60">03</span>
+          <h3 class="text-white font-bold tracking-tight mb-2">Export the MP4</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">A vertical 1080×1920 MP4 with your session's stereo audio lands in your export folder, ready to post.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- FREE VS PRO -->
+    <section class="studio-card rounded-2xl p-6 md:p-8 mb-6" aria-labelledby="tiers-heading">
+      <h2 id="tiers-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-2">Free vs Pro</h2>
+      <p class="text-slate-400 text-sm mb-5">One binary, two tiers. The full recording core is free — Pro is a one-time $5 unlock.</p>
+      <div class="overflow-x-auto">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col">Free</th>
+              <th scope="col">Pro <span class="pro-tag ml-1">$5</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Blurred Fill, Center Crop + pan-crop layouts</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Live layout &amp; pan changes while recording</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Auto-record on play, auto-stop after bars</td><td>4 / 8 bars</td><td>16 bars + Loop</td></tr>
+            <tr><td>Webcam PiP + Split Stack</td><td>3 free recordings</td><td>Unlimited</td></tr>
+            <tr><td>Export — 1080×1920 MP4</td><td>30 FPS · 8 Mbps</td><td>60 FPS · 12 Mbps HIGH · 18 Mbps PRO HEVC</td></tr>
+            <tr><td>Watermark</td><td>Subtle "DAWReel" badge</td><td class="yes">None</td></tr>
+            <tr><td>Text overlays baked into the video</td><td class="no">—</td><td class="yes">✓</td></tr>
+            <tr><td>Live VFX (Beat Glitch · VHS Tape · RGB Split · Liquid Wave)</td><td class="no">—</td><td class="yes">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 mt-6">
+        <a href="https://hybridoverlords.gumroad.com/l/dawreel" target="_blank" rel="noopener noreferrer" class="btn-neon inline-flex items-center gap-2.5 px-6 py-3 rounded-lg text-xs font-mono uppercase tracking-widest">Buy Pro — $5</a>
+        <a href="https://hybridoverlords.gumroad.com/l/dawreel-free" target="_blank" rel="noopener noreferrer" class="btn-ghost">Download Free</a>
+      </div>
+    </section>
+
+    <!-- SPECS -->
+    <section class="studio-card rounded-2xl p-6 md:p-8 mb-6" aria-labelledby="specs-heading">
+      <h2 id="specs-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-5">Specifications</h2>
+      <div class="overflow-x-auto">
+        <table class="spec-table">
+          <tbody>
+            <tr><td class="col-head">Formats</td><td>VST3 · AU · Standalone</td></tr>
+            <tr><td class="col-head">Platform</td><td>macOS 12 or later · Apple Silicon &amp; Intel</td></tr>
+            <tr><td class="col-head">Export</td><td>1080×1920 vertical MP4 · H.264 video · AAC 48 kHz stereo audio</td></tr>
+            <tr><td class="col-head">Frame rates</td><td>30 FPS (Free) · 60 FPS (Pro)</td></tr>
+            <tr><td class="col-head">Bitrates</td><td>8 Mbps (Free) · 12 Mbps HIGH / 18 Mbps PRO HEVC (Pro)</td></tr>
+            <tr><td class="col-head">Version</td><td>1.7.0</td></tr>
+            <tr><td class="col-head">Price</td><td>Free core · Pro $5 one-time</td></tr>
+            <tr><td class="col-head">Install</td><td>.pkg installer or drag-and-drop .dmg bundles</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="studio-card rounded-2xl p-6 md:p-8 mb-6" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-5">DAWReel FAQ</h2>
+      <div class="faq space-y-3">
+        <details>
+          <summary>What is DAWReel?</summary>
+          <div class="faq-body">DAWReel is a macOS plugin (VST3/AU/Standalone) that records beat-locked 1080×1920 vertical video and stereo audio directly from inside your DAW, then exports a social-ready MP4. It sits on the master bus, captures the DAW window with ScreenCaptureKit and the audio in-process, and auto-starts and stops on the transport.</div>
+        </details>
+        <details>
+          <summary>Is DAWReel free?</summary>
+          <div class="faq-body">Yes — DAWReel has a free tier that includes the full recording core: Blurred Fill and Center Crop layouts, live layout and pan, auto-record on play and auto-stop after 4 or 8 bars, and 1080×1920 export at 30 FPS with a subtle watermark. The $5 Pro unlock adds 60 FPS, 16-bar and loop takes, higher bitrates, no watermark, text overlays, unlimited webcam use and Live VFX.</div>
+        </details>
+        <details>
+          <summary>Which DAWs is DAWReel compatible with?</summary>
+          <div class="faq-body">DAWReel ships as VST3 and AU and runs in any macOS host that loads them, including Studio One, Logic Pro, Ableton Live, REAPER, Bitwig and Cubase, plus a Standalone app. Because it captures the DAW window and the in-process audio, it needs no loopback driver or system-audio routing.</div>
+        </details>
+        <details>
+          <summary>What video quality does DAWReel export?</summary>
+          <div class="faq-body">Exports are 1080×1920 vertical MP4 (H.264 video + AAC audio). The free tier records at 30 FPS / 8 Mbps; Pro adds 60 FPS, 12 Mbps HIGH and 18 Mbps PRO HEVC quality presets. Video and audio are stamped against one shared session start, so they stay in sync across pause and resume.</div>
+        </details>
+        <details>
+          <summary>What are DAWReel Live VFX?</summary>
+          <div class="faq-body">Live VFX is a Pro-only rack of four GPU effects — Beat Glitch, VHS Tape, RGB Split and Liquid Wave — that render in real time into both the live preview and the recorded MP4, so what you see in the plugin is exactly what lands in the exported video.</div>
+        </details>
+        <details>
+          <summary>Does the webcam feature work in every DAW?</summary>
+          <div class="faq-body">In hosts that declare the macOS camera usage description (the Standalone, Ableton Live, Bitwig), the webcam captures in-process. In hosts that do not, including Studio One 8, DAWReel routes capture through the bundled DAWReel Camera helper app so the permission prompt belongs to the helper and the camera works in any host. Webcam use is a free trial of 3 recordings on Free and unlimited on Pro.</div>
+        </details>
+        <details>
+          <summary>Is there a Windows version of DAWReel?</summary>
+          <div class="faq-body">Not yet. DAWReel is currently macOS only (macOS 12 or later, Apple Silicon or Intel). A Windows version is on the roadmap — email hello@hybridoverlords.com to be notified when it lands.</div>
+        </details>
+        <details>
+          <summary>How do I install DAWReel?</summary>
+          <div class="faq-body">Download from Gumroad and run the .pkg installer (one click) or drag the .dmg bundles into /Library/Audio/Plug-Ins/VST3 and /Library/Audio/Plug-Ins/Components. The plugin needs Screen Recording permission for the DAW window — grant it on first launch and restart your DAW.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- CHANGELOG -->
+    <section class="studio-card rounded-2xl p-6 md:p-8 mb-6" aria-labelledby="changelog-heading">
+      <h2 id="changelog-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-5">What's new</h2>
+      <ul class="space-y-4 text-sm">
+        <li>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-300 border border-cyan-400/25 bg-cyan-400/10 px-2 py-0.5 rounded mr-2">v1.7.0</span>
+          <span class="text-slate-300 font-semibold">Live VFX (Pro)</span>
+          <span class="text-slate-500">— Beat Glitch, VHS Tape, RGB Split &amp; Liquid Wave, rendered live into the preview and the recorded MP4.</span>
+        </li>
+        <li>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-300 border border-cyan-400/25 bg-cyan-400/10 px-2 py-0.5 rounded mr-2">v1.6.0</span>
+          <span class="text-slate-300 font-semibold">Webcam PiP + Split Stack</span>
+          <span class="text-slate-500">— 3 free recordings on Free, unlimited on Pro, with a device picker and the DAWReel Camera helper for every host.</span>
+        </li>
+        <li>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-300 border border-cyan-400/25 bg-cyan-400/10 px-2 py-0.5 rounded mr-2">v1.5.0</span>
+          <span class="text-slate-300 font-semibold">Live layout &amp; pan</span>
+          <span class="text-slate-500">— switch layouts and pan the crop while recording, with eased cross-fades baked into the export.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="text-center pt-4">
+      <h2 class="text-2xl md:text-3xl font-black tracking-tight text-white mb-3">Make your next drop vertical.</h2>
+      <p class="text-slate-400 text-sm md:text-base mb-6">Free to try. $5 for the full Pro unlock. macOS 12+.</p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="https://hybridoverlords.gumroad.com/l/dawreel" target="_blank" rel="noopener noreferrer" class="btn-neon inline-flex items-center gap-2.5 px-6 py-3 rounded-lg text-xs font-mono uppercase tracking-widest">Buy Pro — $5 <span>→</span></a>
+        <a href="https://hybridoverlords.gumroad.com/l/dawreel-free" target="_blank" rel="noopener noreferrer" class="btn-ghost">Try Free <span>→</span></a>
+      </div>
+    </section>
+
+  </main>
+
+  {{include:partials/footer.html}}
+
+  <script>
+{{include:partials/decor.js}}
+  </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+# Hybrid Overlords — Full Product Reference
+
+Independent music software studio. macOS audio and MIDI plugins for electronic producers.
+Contact: hello@hybridoverlords.com · YouTube: https://www.youtube.com/@HybridOverlords ·
+Store: https://hybridoverlords.gumroad.com/
+
+---
+
+## DAWReel — Beat-Locked 9:16 Video & Audio Recorder Plugin
+
+**Status:** Available now, v1.7.0. **Price:** Free core, $5 one-time Pro unlock.
+**Formats:** VST3, AU, Standalone. **Platform:** macOS 12+ (Apple Silicon & Intel).
+**Download:** Free https://hybridoverlords.gumroad.com/l/dawreel-free ·
+Pro https://hybridoverlords.gumroad.com/l/dawreel
+
+DAWReel is a macOS plugin that records beat-locked 1080×1920 vertical video and stereo audio
+directly from inside the DAW and exports a social-ready MP4. It sits on the master bus,
+captures the DAW window with ScreenCaptureKit, captures the audio in-process (no loopback
+driver or system-audio routing), and auto-starts on play / auto-stops on the bar.
+
+### Features
+- Beat-locked transport sync: auto-record on the rising edge of play; auto-stop after 4, 8
+  or 16 bars, or loop.
+- In-process stereo audio via a lock-free ring buffer; AAC 48 kHz stereo in the MP4.
+- Three live layouts: Blurred Fill (blurred backdrop + crisp centred DAW window),
+  Center Crop (pannable vertical crop), Split Stack (webcam top, DAW bottom). Layout and pan
+  changes while recording cross-fade into the export.
+- Webcam: round PiP (4 corners) + Split Stack pane, real device picker (FaceTime HD,
+  Continuity Camera, OBS Virtual Camera, external cameras). Free trial: 3 webcam recordings
+  on Free, unlimited on Pro. Hosts without a camera usage description (Studio One 8) route
+  through the bundled DAWReel Camera helper app.
+- Live VFX (Pro): Beat Glitch, VHS Tape, RGB Split, Liquid Wave — GPU-rendered live into the
+  preview and the recorded MP4.
+- Retina-correct capture: sized from the DAW window's real pixels on any display; re-arms if
+  the window moves displays mid-session.
+- A/V sync: video and audio stamped against one shared session start.
+
+### Free vs Pro
+| Feature | Free | Pro |
+|---|---|---|
+| Blurred Fill, Center Crop + pan-crop | ✓ | ✓ |
+| Live layout & pan while recording | ✓ | ✓ |
+| Auto-stop bars | 4 / 8 | 16 + Loop |
+| Webcam PiP + Split Stack | 3 free recordings | Unlimited |
+| Export | 1080×1920 @ 30 FPS · 8 Mbps | 60 FPS · 12 Mbps HIGH · 18 Mbps PRO HEVC |
+| Watermark | Subtle "DAWReel" badge | None |
+| Text overlays baked into export | — | ✓ |
+| Live VFX | — | ✓ |
+
+### FAQ
+- **What is DAWReel?** A macOS plugin (VST3/AU/Standalone) that records beat-locked
+  1080×1920 vertical video and stereo audio directly from inside your DAW, then exports a
+  social-ready MP4.
+- **Is DAWReel free?** Yes — the full recording core is free (30 FPS, 4/8-bar auto-stop,
+  watermark). Pro ($5 one-time) adds 60 FPS, 16-bar + loop, higher bitrates, no watermark,
+  text overlays, unlimited webcam and Live VFX.
+- **Which DAWs?** Any macOS VST3/AU host: Studio One, Logic Pro, Ableton Live, REAPER,
+  Bitwig, Cubase, plus Standalone.
+- **Video quality?** 1080×1920 vertical MP4, H.264 + AAC. 30 FPS/8 Mbps free; 60 FPS,
+  12 Mbps HIGH and 18 Mbps PRO HEVC on Pro.
+- **Live VFX?** Pro-only rack of four GPU effects rendered in real time into the preview and
+  the exported MP4.
+- **Webcam in every DAW?** In-process where the host declares camera usage; otherwise via the
+  bundled DAWReel Camera helper app (e.g. Studio One 8).
+- **Windows?** Not yet — macOS only for now.
+- **Install?** .pkg installer (one click) or .dmg bundles into /Library/Audio/Plug-Ins.
+  Grant Screen Recording permission and restart the DAW.
+
+---
+
+## Samurai Chop — Groove-Matched Vocal Slicer Instrument
+
+**Status:** In development, v0.22.0, waitlist open (email hello@hybridoverlords.com,
+subject "Samurai Chop waitlist"). **Price:** Free core + one-time Pro unlock, announced with
+the beta. **Formats:** VST3, AU, Standalone. **Platform:** macOS 12+.
+
+Samurai Chop is a groove-matched vocal slicer virtual instrument. It slices a loaded vocal
+phrase (wav/aiff/flac/mp3) into 16 transient-accurate pads and plays them through a 16-step
+sequencer synced to the host tempo.
+
+### Features
+- Sample deck: drag & drop, auto-detect 16 transient slices with zero-crossing snapping,
+  peak + RMS waveform, draggable slice markers, zoom + pan.
+- 16-pad MPC bank (MIDI notes 36–51, C1–D#2): pitch, fine, gain, fades, decay, reverse,
+  loop, normalise, choke groups A/B, RAW mode (original phrase at unity gain).
+- 16-step sequencer: slice/velocity/gate/probability lanes, per-step reverse, ratchets 1–4×,
+  swing, humanize, loop length, one-shot, groove presets (House/Tech/UKG/Disco/Init).
+- Key & scale lock: KEY (AUTO = detected sample key, or C–B) × SCALE (Minor/Dorian/Major/
+  Pentatonic/Free) so pitched pads stay in tune.
+- Rear 4-bus FX rack: formant/pitch, bitcrusher, ping-pong delay, plate reverb, 16×4 send
+  matrix. Master polish: HPF/LPF, tape saturation, duck pump, 46 ms constant PDC.
+- Drag MIDI: export the pattern as a .mid by drag into the DAW; MIDI out to drive other
+  instruments.
+- Studio One extensions: Drum Editor map, track context, clone sync.
+
+### FAQ
+- **What is Samurai Chop?** A groove-matched vocal slicer instrument for macOS: load a vocal,
+  slice it into 16 pads, play through a host-synced 16-step sequencer.
+- **When?** Private beta planned; join the waitlist for first access and intro pricing.
+- **Price?** Same free-core + Pro model as DAWReel; Pro adds the FX rack, tape/duck, MUTATE
+  and MIDI export.
+- **Formats/DAWs?** VST3 + AU + Standalone, macOS 12+; Studio One, Logic Pro, Ableton Live,
+  REAPER, Bitwig, Cubase.
+- **Scale lock?** KEY (AUTO-detected or any root) × SCALE keeps every pitched pad in tune.
+- **MIDI export?** Yes — drag the pattern out as a .mid; MIDI out drives other instruments.
+
+---
+
+## ChordSmith — Scale-Aware MIDI Chord Generator (MIDI Effect)
+
+**Status:** Private beta dropping soon, v0.41.0. **Price:** announced with the beta.
+**Formats:** VST3, AU (MIDI FX), Standalone. **Platform:** macOS 12+.
+
+ChordSmith is a scale-aware MIDI chord generator. It is a MIDI effect — it never makes sound.
+It turns incoming MIDI into voiced chords and sends them downstream to any synth in
+Studio One, Logic Pro (AU MIDI FX), Ableton Live, Cubase, REAPER, Bitwig.
+
+### Features
+- 16-pad chord matrix: 7 diatonic chords, a tonic 9th, 6 rootless (root-less) house/funk
+  voicings, 2 borrowed modal-interchange chords.
+- 8 modes: Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian, Locrian, Harmonic Minor.
+- Voicings: triad / 7th / 9th / 11th / 13th; root position, 1st/2nd inversion, rootless.
+- Two MIDI bind modes: 25-key controllers or full-keyboard workflows.
+- Progression lane: add pads by click or drag; PLAY auditions on the BPM clock; DAW mode
+  hands transport to the host so chords land on the absolute bar/beat grid (survives loops,
+  locates, tempo changes); DAW stop always stops the progression. Steps: 1 bar, ½ bar, beat
+  or eighth. Chips drag to reorder; each chip's × removes that chord.
+- Chord octave: whole matrix shifts −2…+2 octaves (recalled with the project).
+- KILL panic switch; CC 120/123 clear it too.
+- Arp / Rhythm Sequencer: 16-step voice matrix (CHORD, ROOT, 3RD, 5TH, 7TH, BASS, TOP, TIE,
+  REST), chord stab or up/down/upDown/asPlayed/random arps, host-ppq clock with swing and
+  gate, 1/4–1/32 incl. triplets, octave span 1–4, hold-latch, groove presets.
+- Feel: strum (0–60 ms), humanize, velocity, latch. Strum converts to MIDI ticks on export;
+  0 ms writes a block chord.
+- Drag-and-drop MIDI export: a real .mid file dragged straight into the DAW.
+- Project recall: key, mode, voicing, inversion, feel, bind mode and the whole progression.
+
+### FAQ
+- **What is ChordSmith?** A scale-aware MIDI chord generator plugin (VST3/AU MIDI FX) that
+  turns the notes you play into voiced chords.
+- **Does ChordSmith make sound?** No — it is a MIDI effect; it sends chords to your synth.
+- **When?** Private beta dropping soon.
+- **Price?** Announced with the beta.
+- **Rootless voicing?** A chord without its root, keeping 3rd/7th/9th/11th/13th colour tones
+  — the house/funk keyboard style that leaves room for the bass.
+- **MIDI export?** Yes — drag chords or the whole progression into the DAW as a .mid.
+- **Which DAWs?** VST3 + AU on macOS 12+; AU MIDI FX in Logic Pro.
+- **vs a chord pack?** ChordSmith generates harmony live against your key and mode, follows
+  your DAW transport, and exports what you hear — including rootless and borrowed chords a
+  static pack can't adapt.

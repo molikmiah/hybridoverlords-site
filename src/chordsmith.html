@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChordSmith — MIDI Chord &amp; Harmony Plugin for macOS</title>
+  <meta name="description" content="ChordSmith is a scale-aware MIDI chord generator for macOS: 16-pad chord matrix, progression lane with DAW sync, arp/sequencer and drag-and-drop MIDI export. VST3 / AU MIDI FX — private beta soon." />
+  <link rel="canonical" href="https://hybridoverlords.com/chordsmith/" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hybrid Overlords" />
+  <meta property="og:title" content="ChordSmith — MIDI Chord &amp; Harmony Workstation (Private Beta Soon)" />
+  <meta property="og:description" content="Turn single MIDI notes into voiced chords: 16-pad matrix, 8 modes, progression lane with DAW sync, arp/sequencer and drag-out MIDI. macOS VST3 / AU MIDI FX." />
+  <meta property="og:url" content="https://hybridoverlords.com/chordsmith/" />
+  <meta property="og:image" content="https://hybridoverlords.com/images/og-chordsmith.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ChordSmith — MIDI Chord &amp; Harmony Workstation (Private Beta Soon)" />
+  <meta name="twitter:description" content="16-pad chord matrix, progression lane, arp/sequencer, drag-out MIDI. macOS VST3 / AU MIDI FX." />
+  <meta name="twitter:image" content="https://hybridoverlords.com/images/og-chordsmith.jpg" />
+  <link rel="icon" type="image/png" href="{{ASSETS}}images/favicon.png" />
+  <link rel="apple-touch-icon" href="{{ASSETS}}images/favicon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "ChordSmith",
+        "url": "https://hybridoverlords.com/chordsmith/",
+        "description": "ChordSmith is a scale-aware MIDI chord generator plugin for macOS (VST3 / AU MIDI FX). It turns single MIDI notes into voiced chords through a 16-pad chord matrix, a progression lane with DAW sync, and an arp/sequencer, with drag-and-drop MIDI export.",
+        "image": "https://hybridoverlords.com/images/chordsmith-ui.jpg",
+        "operatingSystem": "macOS 12+",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "MIDI Effect Plugin",
+        "publisher": { "@id": "https://hybridoverlords.com/#org" },
+        "offers": {
+          "@type": "Offer",
+          "availability": "https://schema.org/PreOrder",
+          "url": "https://hybridoverlords.com/chordsmith/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is ChordSmith?",
+            "acceptedAnswer": { "@type": "Answer", "text": "ChordSmith is a scale-aware MIDI chord generator plugin for macOS (VST3 / AU MIDI FX). It turns the notes you play into voiced chords — a 16-pad chord matrix, 8 modes, 9th/11th/13th voicings with inversions and rootless house voicings, a progression lane with DAW sync, and an arp/sequencer — with drag-and-drop MIDI export." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ChordSmith make sound?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. ChordSmith is a MIDI effect: it never generates audio. It rewrites the MIDI you play and sends the resulting chords downstream to whatever synth or instrument you route after it — in Studio One, Logic Pro (AU MIDI FX), Ableton Live, Cubase, REAPER or Bitwig." }
+          },
+          {
+            "@type": "Question",
+            "name": "When does ChordSmith come out?",
+            "acceptedAnswer": { "@type": "Answer", "text": "ChordSmith's private beta is dropping soon. Watch hybridoverlords.com and the Hybrid Overlords YouTube channel for the announcement." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much will ChordSmith cost?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Pricing will be announced with the private beta. Hybrid Overlords ships the same free-core + Pro model across its products — DAWReel is free to download with a one-time $5 Pro unlock." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a rootless voicing?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A rootless voicing omits the chord's root note and keeps the colour tones — the 3rd, 7th, 9th, 11th and 13th. It is the classic house and funk keyboard style, and it leaves room for a bass line below the chord. ChordSmith ships six rootless house/funk voicings alongside the standard triad-to-13th stacks." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I export chords as MIDI from ChordSmith?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. ChordSmith writes real .mid files — the whole progression or a single chord can be dragged straight into your DAW's timeline or media pool. The strum feel is converted to MIDI ticks at the host tempo, so the exported file plays exactly like the live output." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which DAWs is ChordSmith compatible with?",
+            "acceptedAnswer": { "@type": "Answer", "text": "ChordSmith ships as VST3 and AU on macOS 12 or later. As a MIDI effect it loads in Studio One, Ableton Live, Cubase, REAPER and Bitwig, and as an AU MIDI FX in Logic Pro." }
+          },
+          {
+            "@type": "Question",
+            "name": "How is ChordSmith different from a chord pack?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A chord pack gives you frozen MIDI files; ChordSmith generates harmony live against your key and mode. Play one note to audition any chord in the scale, drag pads into a progression lane that follows the DAW transport, and export what you hear — including borrowed chords and rootless house voicings a static pack can't adapt to your track." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  TAILWIND_CSS_INLINE
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-cyan-400 selection:text-black">
+
+  <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <div class="fixed inset-0 cyber-grid pointer-events-none z-0"></div>
+
+  {{include:partials/nav.html}}
+
+  <main class="relative z-10 max-w-5xl w-full mx-auto px-6 py-10 md:py-14">
+
+    <!-- BREADCRUMB -->
+    <nav aria-label="Breadcrumb" class="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500 mb-8">
+      <a href="/" class="hover:text-cyan-300 transition">Home</a>
+      <span class="mx-2 text-slate-600">/</span>
+      <span class="text-slate-300">ChordSmith</span>
+    </nav>
+
+    <!-- HERO -->
+    <header class="text-center mb-12">
+      <div class="flex items-center justify-center gap-3 mb-5">
+        <span class="badge-soon"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>Private Beta · Dropping Soon</span>
+        <span class="font-mono text-[11px] text-slate-500">macOS 12+ • VST3 / AU MIDI FX</span>
+      </div>
+      <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white mb-3">
+        CHORD<span class="text-emerald-400">SMITH</span>
+      </h1>
+      <p class="text-slate-300 font-mono text-sm md:text-base tracking-wide mb-4">
+        MIDI Chord &amp; Harmony Workstation
+      </p>
+      <p class="max-w-2xl mx-auto text-slate-400 text-sm md:text-base leading-relaxed mb-8">
+        ChordSmith is a <strong>scale-aware MIDI chord generator for macOS</strong> that turns single notes into voiced chords. Instant Dorian &amp; minor 9th/11th voicings, one-finger key-switching, a progression lane that follows your DAW, and drag-and-drop MIDI export. It's a MIDI effect — it never makes sound, it writes the harmony your synth plays.
+      </p>
+      <div class="notice-box max-w-xl mx-auto mb-10">
+        <span class="text-slate-400">PRIVATE BETA BUILD</span>
+        <span class="text-emerald-400 font-bold tracking-wider">DROPPING SOON</span>
+        <a href="https://www.youtube.com/@HybridOverlords" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:text-cyan-200 transition underline underline-offset-4">WATCH FOR IT</a>
+      </div>
+      <img
+        src="{{ASSETS}}images/chordsmith-ui.jpg"
+        alt="ChordSmith plugin interface — 16-pad chord matrix, scale selector and progression lane"
+        width="1600" height="996"
+        class="w-full rounded-2xl border border-white/10 shadow-2xl"
+      />
+      <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500 mt-3">Development build — interface shown is a work in progress</p>
+    </header>
+
+    <!-- WHAT IS IT -->
+    <section class="studio-card rounded-2xl p-6 md:p-8 mb-6" aria-labelledby="what-heading">
+      <h2 id="what-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-4">What is ChordSmith?</h2>
+      <div class="prose-page">
+        <p>
+          ChordSmith is a <strong>MIDI chord &amp; harmony workstation for electronic producers</strong>. It sits between your keyboard and your synth as a MIDI effect: play one note and it voices a full chord in your chosen key, mode and voicing, then passes the result downstream. Nothing is sampled or synthesised — every note it sends is generated from theory in real time, so it follows your playing, your key changes and your DAW transport.
+        </p>
+        <p>
+          Build progressions by dragging pads into a lane that locks to the host's bar/beat grid — or hand the transport to your DAW so play/stop, loops and tempo changes drive the whole sequence. When the progression sounds right, drag it straight into the timeline as a <strong>real .mid file</strong>.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-2">
+        <span class="chip">16 Chord Pads</span>
+        <span class="chip">8 Modes</span>
+        <span class="chip">Rootless 9ths</span>
+        <span class="chip chip-emerald">DAW Drag MIDI</span>
+        <span class="chip chip-emerald">Arp / Seq</span>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section aria-labelledby="features-heading" class="mb-6">
+      <h2 id="features-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-5">Features</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">16-pad chord matrix</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Seven diatonic chords, a tonic 9th, six rootless house/funk voicings and two borrowed modal-interchange chords — one finger auditions any chord in the scale.</p>
+        </article>
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">8 modes &amp; every voicing</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian, Locrian and Harmonic Minor — voiced as triad, 7th, 9th, 11th or 13th, in root position, 1st/2nd inversion or rootless.</p>
+        </article>
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">Progression lane with DAW sync</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Click + or drag pads to build a sequence; PLAY auditions it on the clock, DAW hands the transport to the host so every chord lands on the absolute bar/beat grid — surviving loops, locates and tempo changes.</p>
+        </article>
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">Arp / rhythm sequencer</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">A second workspace: 16-step voice matrix (chord, root, 3rd, 5th, 7th, bass, top, tie, rest), chord stab or up/down/random arps, host-ppq clock with swing and gate, 1/4–1/32 including triplets, octave span 1–4.</p>
+        </article>
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">Feel controls</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Strum (0–60 ms), humanize and velocity give chords a human touch. Strum converts to MIDI ticks on export, so a dragged .mid plays exactly like the live output — 0 ms writes a clean block chord.</p>
+        </article>
+        <article class="studio-card rounded-2xl p-6">
+          <h3 class="text-white font-bold tracking-tight mb-2">Two bind modes &amp; full recall</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">25-key controllers or full-keyboard workflows. Key, mode, voicing, inversion, feel and the whole progression are saved with the project — reopen your session and everything comes back.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="studio-card rounded-2xl p-6 md:p-8 mb-6" aria-labelledby="how-heading">
+      <h2 id="how-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-5">How it works</h2>
+      <ol class="grid grid-cols-1 md:grid-cols-3 gap-6 list-none">
+        <li class="relative pl-8">
+          <span class="absolute left-0 top-0 font-mono text-2xl font-black text-emerald-400/60">01</span>
+          <h3 class="text-white font-bold tracking-tight mb-2">Drop it before your synth</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Load ChordSmith as a MIDI effect and route it into any instrument. In Logic it's an AU MIDI FX; elsewhere a VST3 MIDI effect.</p>
+        </li>
+        <li class="relative pl-8">
+          <span class="absolute left-0 top-0 font-mono text-2xl font-black text-emerald-400/60">02</span>
+          <h3 class="text-white font-bold tracking-tight mb-2">Play one note, hear a chord</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Pick key, mode and voicing. Every note you play becomes a voiced chord from the 16-pad matrix — or build a progression and let it run.</p>
+        </li>
+        <li class="relative pl-8">
+          <span class="absolute left-0 top-0 font-mono text-2xl font-black text-emerald-400/60">03</span>
+          <h3 class="text-white font-bold tracking-tight mb-2">Drag out the MIDI</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">Grab the progression and drop it on your timeline as a real .mid file — or keep playing live and let ChordSmith voice everything in real time.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- SPECS -->
+    <section class="studio-card rounded-2xl p-6 md:p-8 mb-6" aria-labelledby="specs-heading">
+      <h2 id="specs-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-5">Specifications</h2>
+      <div class="overflow-x-auto">
+        <table class="spec-table">
+          <tbody>
+            <tr><td class="col-head">Type</td><td>MIDI effect (never generates audio)</td></tr>
+            <tr><td class="col-head">Formats</td><td>VST3 · AU (MIDI FX) · Standalone</td></tr>
+            <tr><td class="col-head">Platform</td><td>macOS 12 or later · Apple Silicon &amp; Intel</td></tr>
+            <tr><td class="col-head">Modes</td><td>Ionian · Dorian · Phrygian · Lydian · Mixolydian · Aeolian · Locrian · Harmonic Minor</td></tr>
+            <tr><td class="col-head">Voicings</td><td>Triad · 7th · 9th · 11th · 13th · inversions · rootless</td></tr>
+            <tr><td class="col-head">Sequencer</td><td>16-step voice matrix · 1/4–1/32 (incl. triplets) · swing &amp; gate</td></tr>
+            <tr><td class="col-head">Status</td><td>Private beta dropping soon — v0.41.0</td></tr>
+            <tr><td class="col-head">Pricing</td><td>Announced with the beta</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="studio-card rounded-2xl p-6 md:p-8 mb-6" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="text-xl md:text-2xl font-black tracking-tight text-white mb-5">ChordSmith FAQ</h2>
+      <div class="faq space-y-3">
+        <details>
+          <summary>What is ChordSmith?</summary>
+          <div class="faq-body">ChordSmith is a scale-aware MIDI chord generator plugin for macOS (VST3 / AU MIDI FX). It turns the notes you play into voiced chords — a 16-pad chord matrix, 8 modes, 9th/11th/13th voicings with inversions and rootless house voicings, a progression lane with DAW sync, and an arp/sequencer — with drag-and-drop MIDI export.</div>
+        </details>
+        <details>
+          <summary>Does ChordSmith make sound?</summary>
+          <div class="faq-body">No. ChordSmith is a MIDI effect: it never generates audio. It rewrites the MIDI you play and sends the resulting chords downstream to whatever synth or instrument you route after it — in Studio One, Logic Pro (AU MIDI FX), Ableton Live, Cubase, REAPER or Bitwig.</div>
+        </details>
+        <details>
+          <summary>When does ChordSmith come out?</summary>
+          <div class="faq-body">ChordSmith's private beta is dropping soon. Watch hybridoverlords.com and the Hybrid Overlords YouTube channel for the announcement.</div>
+        </details>
+        <details>
+          <summary>How much will ChordSmith cost?</summary>
+          <div class="faq-body">Pricing will be announced with the private beta. Hybrid Overlords ships the same free-core + Pro model across its products — DAWReel is free to download with a one-time $5 Pro unlock.</div>
+        </details>
+        <details>
+          <summary>What is a rootless voicing?</summary>
+          <div class="faq-body">A rootless voicing omits the chord's root note and keeps the colour tones — the 3rd, 7th, 9th, 11th and 13th. It is the classic house and funk keyboard style, and it leaves room for a bass line below the chord. ChordSmith ships six rootless house/funk voicings alongside the standard triad-to-13th stacks.</div>
+        </details>
+        <details>
+          <summary>Can I export chords as MIDI from ChordSmith?</summary>
+          <div class="faq-body">Yes. ChordSmith writes real .mid files — the whole progression or a single chord can be dragged straight into your DAW's timeline or media pool. The strum feel is converted to MIDI ticks at the host tempo, so the exported file plays exactly like the live output.</div>
+        </details>
+        <details>
+          <summary>Which DAWs is ChordSmith compatible with?</summary>
+          <div class="faq-body">ChordSmith ships as VST3 and AU on macOS 12 or later. As a MIDI effect it loads in Studio One, Ableton Live, Cubase, REAPER and Bitwig, and as an AU MIDI FX in Logic Pro.</div>
+        </details>
+        <details>
+          <summary>How is ChordSmith different from a chord pack?</summary>
+          <div class="faq-body">A chord pack gives you frozen MIDI files; ChordSmith generates harmony live against your key and mode. Play one note to audition any chord in the scale, drag pads into a progression lane that follows the DAW transport, and export what you hear — including borrowed chords and rootless house voicings a static pack can't adapt to your track.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="text-center pt-4">
+      <h2 class="text-2xl md:text-3xl font-black tracking-tight text-white mb-3">The beta is dropping soon.</h2>
+      <p class="text-slate-400 text-sm md:text-base mb-6">Watch this page and the channel — first build goes out to the studio regulars.</p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="https://www.youtube.com/@HybridOverlords" target="_blank" rel="noopener noreferrer" class="btn-neon inline-flex items-center gap-2.5 px-6 py-3 rounded-lg text-xs font-mono uppercase tracking-widest">Subscribe for the drop <span>→</span></a>
+        <a href="mailto:hello@hybridoverlords.com?subject=ChordSmith%20beta" class="btn-ghost">hello@hybridoverlords.com</a>
+      </div>
+    </section>
+
+  </main>
+
+  {{include:partials/footer.html}}
+
+  <script>
+{{include:partials/decor.js}}
+  </script>
+</body>
+</html>
