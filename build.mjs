@@ -118,6 +118,13 @@ Allow: /
 Sitemap: https://hybridoverlords.com/sitemap.xml
 `);
 
+// -------------------------------------------------------------- IndexNow --
+// Stable key (rotating it would require updating every search engine that has
+// the old one cached; only change it deliberately).
+const INDEXNOW_KEY = '70e9520d947a81804c7e88293493c89e';
+writeFileSync(resolve(outDir, `${INDEXNOW_KEY}.txt`), INDEXNOW_KEY);
+console.log(`[site] IndexNow key file: /${INDEXNOW_KEY}.txt`);
+
 // ------------------------------------------------------------- sitemap.xml --
 const today = new Date().toISOString().slice(0, 10);
 const sitemapUrls = [
