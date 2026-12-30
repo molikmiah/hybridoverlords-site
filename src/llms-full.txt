@@ -10,7 +10,8 @@ Store: https://hybridoverlords.gumroad.com/
 
 ## DAWReel — Beat-Locked 9:16 Video & Audio Recorder Plugin
 
-**Status:** Available now, v1.7.0. **Price:** Free core, $5 one-time Pro unlock.
+**Status:** Available now, v1.7.0. **Price:** Free core, Pro $20 one-time (intro offer: the
+first 20 customers pay $5 with code INTRO5).
 **Formats:** VST3, AU, Standalone. **Platform:** macOS 12+ (Apple Silicon & Intel).
 **Download:** Free https://hybridoverlords.gumroad.com/l/dawreel-free ·
 Pro https://hybridoverlords.gumroad.com/l/dawreel
@@ -54,7 +55,8 @@ driver or system-audio routing), and auto-starts on play / auto-stops on the bar
   1080×1920 vertical video and stereo audio directly from inside your DAW, then exports a
   social-ready MP4.
 - **Is DAWReel free?** Yes — the full recording core is free (30 FPS, 4/8-bar auto-stop,
-  watermark). Pro ($5 one-time) adds 60 FPS, 16-bar + loop, higher bitrates, no watermark,
+  watermark). Pro ($20 one-time; intro $5 for the first 20 customers with code INTRO5) adds
+  60 FPS, 16-bar + loop, higher bitrates, no watermark,
   text overlays, unlimited webcam and Live VFX.
 - **Which DAWs?** Any macOS VST3/AU host: Studio One, Logic Pro, Ableton Live, REAPER,
   Bitwig, Cubase, plus Standalone.

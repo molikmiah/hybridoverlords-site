@@ -10,7 +10,8 @@
 
 - [DAWReel](https://hybridoverlords.com/dawreel/): Beat-locked 9:16 video & audio recorder
   plugin. Records 1080×1920 vertical MP4 + stereo audio inside the DAW, auto-synced to the
-  transport. Webcam PiP, Split Stack, Live VFX. Free core, $5 one-time Pro unlock.
+  transport. Webcam PiP, Split Stack, Live VFX. Free core, Pro $20 one-time (intro: first 20
+  customers pay $5 — code INTRO5).
   Available now (v1.7.0).
 - [Samurai Chop](https://hybridoverlords.com/samurai-chop/): Groove-matched vocal slicer
   instrument. 16 transient-accurate pads, host-synced 16-step sequencer, 4-bus FX rack,
