@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));      // repo root
 const srcDir = resolve(here, 'src');
-const outDir = resolve(here, 'site');
+const outDir = resolve(here, 'docs');
 const tailwindBin = resolve(here, 'node_modules/.bin/tailwindcss');
 const cssCache = resolve(here, '.cache', 'site.css');
 
