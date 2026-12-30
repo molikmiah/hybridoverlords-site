@@ -100,7 +100,7 @@ if (existsSync(assetsDir)) {
     if (!statSync(resolve(assetsDir, f)).isFile()) continue;
     copyFileSync(resolve(assetsDir, f), resolve(outDir, 'images', f));
   }
-  console.log(`[site] copied assets -> site/images/`);
+  console.log(`[site] copied assets -> docs/images/`);
 } else {
   console.error('[site] src/assets/ missing');
   process.exit(1);
@@ -177,4 +177,4 @@ for (const f of ['llms.txt', 'llms-full.txt']) {
 }
 console.log('[site] llms.txt + llms-full.txt deployed');
 
-console.log('\n[site] build complete. site/ is ready to commit & push (GitHub Pages source).');
+console.log('\n[site] build complete. docs/ is ready to commit & push (GitHub Pages source).');
