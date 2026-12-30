@@ -1,6 +1,8 @@
 # Hybrid Overlords — Full Product Reference
 
-Independent music software studio. macOS audio and MIDI plugins for electronic producers.
+Hybrid Overlords is a musician-led studio: a producer and engineering leader (large-enterprise
+software by day) who builds the macOS audio and MIDI tools he wants for his own house and tech
+house sessions — DAWReel, Samurai Chop, ChordSmith.
 Contact: hello@hybridoverlords.com · YouTube: https://www.youtube.com/@HybridOverlords ·
 Store: https://hybridoverlords.gumroad.com/
 

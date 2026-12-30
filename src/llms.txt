@@ -1,8 +1,8 @@
 # Hybrid Overlords
 
-> Hybrid Overlords is an independent music software studio. We build macOS audio and MIDI
-> plugins for electronic producers — DAWReel, Samurai Chop and ChordSmith — and publish
-> house and tech house studio sessions on YouTube. Formats: VST3, AU (and AU MIDI FX for
+> Hybrid Overlords is a musician-led studio: a producer and engineering leader (large-enterprise
+> software by day) building the macOS production tools he wants for his own sessions — DAWReel,
+> Samurai Chop, ChordSmith — plus house and tech house sessions on YouTube. Formats: VST3, AU (and AU MIDI FX for
 > ChordSmith), Standalone. Platform: macOS 12+, Apple Silicon and Intel.
 > Contact: hello@hybridoverlords.com.
 
