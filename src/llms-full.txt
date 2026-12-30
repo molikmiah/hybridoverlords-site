@@ -72,9 +72,10 @@ driver or system-audio routing), and auto-starts on play / auto-stops on the bar
 
 ## Samurai Chop — Groove-Matched Vocal Slicer Instrument
 
-**Status:** In development, v0.22.0, waitlist open (email hello@hybridoverlords.com,
-subject "Samurai Chop waitlist"). **Price:** Free core + one-time Pro unlock, announced with
-the beta. **Formats:** VST3, AU, Standalone. **Platform:** macOS 12+.
+**Status:** Available now, v0.22.0. **Price:** Free core, $5 one-time Pro unlock.
+**Formats:** VST3, AU, Standalone. **Platform:** macOS 12+.
+**Download:** Free https://hybridoverlords.gumroad.com/l/samuraichop ·
+Pro https://hybridoverlords.gumroad.com/l/samuraichop-pro
 
 Samurai Chop is a groove-matched vocal slicer virtual instrument. It slices a loaded vocal
 phrase (wav/aiff/flac/mp3) into 16 transient-accurate pads and plays them through a 16-step
@@ -98,9 +99,9 @@ sequencer synced to the host tempo.
 ### FAQ
 - **What is Samurai Chop?** A groove-matched vocal slicer instrument for macOS: load a vocal,
   slice it into 16 pads, play through a host-synced 16-step sequencer.
-- **When?** Private beta planned; join the waitlist for first access and intro pricing.
-- **Price?** Same free-core + Pro model as DAWReel; Pro adds the FX rack, tape/duck, MUTATE
-  and MIDI export.
+- **When?** Out now — v0.22.0, on Gumroad.
+- **Price?** Free core (pads, slicing, sequencer, master polish). Pro $5 one-time (FX rack,
+  tape/duck, MUTATE, MIDI export).
 - **Formats/DAWs?** VST3 + AU + Standalone, macOS 12+; Studio One, Logic Pro, Ableton Live,
   REAPER, Bitwig, Cubase.
 - **Scale lock?** KEY (AUTO-detected or any root) × SCALE keeps every pitched pad in tune.
@@ -110,8 +111,9 @@ sequencer synced to the host tempo.
 
 ## ChordSmith — Scale-Aware MIDI Chord Generator (MIDI Effect)
 
-**Status:** Private beta dropping soon, v0.41.0. **Price:** announced with the beta.
+**Status:** Available now, v0.41.0 — free for life. **Price:** Free (no licence key, no Pro tier).
 **Formats:** VST3, AU (MIDI FX), Standalone. **Platform:** macOS 12+.
+**Download:** https://hybridoverlords.gumroad.com/l/chordsmith
 
 ChordSmith is a scale-aware MIDI chord generator. It is a MIDI effect — it never makes sound.
 It turns incoming MIDI into voiced chords and sends them downstream to any synth in
@@ -141,8 +143,8 @@ Studio One, Logic Pro (AU MIDI FX), Ableton Live, Cubase, REAPER, Bitwig.
 - **What is ChordSmith?** A scale-aware MIDI chord generator plugin (VST3/AU MIDI FX) that
   turns the notes you play into voiced chords.
 - **Does ChordSmith make sound?** No — it is a MIDI effect; it sends chords to your synth.
-- **When?** Private beta dropping soon.
-- **Price?** Announced with the beta.
+- **When?** Out now — v0.41.0, free download.
+- **Price?** Free for life — no licence key, no Pro tier, updates included.
 - **Rootless voicing?** A chord without its root, keeping 3rd/7th/9th/11th/13th colour tones
   — the house/funk keyboard style that leaves room for the bass.
 - **MIDI export?** Yes — drag chords or the whole progression into the DAW as a .mid.

@@ -14,11 +14,13 @@
   Available now (v1.7.0).
 - [Samurai Chop](https://hybridoverlords.com/samurai-chop/): Groove-matched vocal slicer
   instrument. 16 transient-accurate pads, host-synced 16-step sequencer, 4-bus FX rack,
-  key & scale lock, drag-out MIDI. In development (v0.22.0), waitlist open.
+  key & scale lock, drag-out MIDI. Available now (v0.22.0) — free core, $5 one-time Pro
+  unlock: https://hybridoverlords.gumroad.com/l/samuraichop-pro (free:
+  https://hybridoverlords.gumroad.com/l/samuraichop).
 - [ChordSmith](https://hybridoverlords.com/chordsmith/): Scale-aware MIDI chord generator
   (MIDI effect, generates no audio). 16-pad chord matrix, 8 modes, triad–13th + rootless
-  voicings, progression lane with DAW sync, arp/sequencer, drag-out MIDI. Private beta
-  dropping soon (v0.41.0).
+  voicings, progression lane with DAW sync, arp/sequencer, drag-out MIDI. Available now
+  (v0.41.0) — **free for life**: https://hybridoverlords.gumroad.com/l/chordsmith.
 
 ## More
 
